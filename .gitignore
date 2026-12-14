@@ -1,0 +1,31 @@
+# Local environments
+venv/
+.venv/
+
+# Secrets and local environment files
+.env
+.env.*
+!.env.example
+credentials.json
+secrets.json
+service-account*.json
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+
+# Python-generated files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Contact form submissions contain personal data
+messages.jsonl
+*.log
+
+# Local editor settings
+.vscode/

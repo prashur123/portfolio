@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ p.name }} — {{ p.title }}</title>
+  <meta name="description" content="{{ p.tagline }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css?v=responsive-layout-3">
+</head>
+<body>
+  <div class="cursor-glow" id="cursorGlow"></div>
+  <div class="progress" id="progress"></div>
+  <canvas id="net" aria-hidden="true"></canvas>
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+
+  <header class="nav" id="nav">
+    <a href="#home" class="logo"><span class="logo-mark">&lt;/&gt;</span> Prashu<span class="grad"> Rajpoot</span></a>
+    <button class="menu-toggle" type="button" aria-controls="primaryNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="primaryNav">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#ai">AI</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="/blog">Blog</a>
+      <a href="#study-material">Study Material</a>
+      <a href="#contact" class="btn btn-sm">Hire me</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="hero-text">
+        <span class="pill"><i class="dot"></i> Career-focused AI &amp; software development</span>
+        <h1>Hi, I'm <span class="grad">{{ p.name }}</span></h1>
+        <p class="role-tag">{{ p.name }} · {{ p.title }}</p>
+        <h2 class="typed-line"><span id="typed" data-roles="{{ p.roles | join('|') }}"></span><span class="caret"></span></h2>
+        <p class="lead">{{ p.tagline }}</p>
+        <div class="cta">
+          <a href="#projects" class="btn">View my work</a>
+          <a href="#contact" class="btn btn-ghost">Let's talk</a>
+        </div>
+        <div class="socials">
+          <a href="{{ p.github }}" target="_blank" rel="noopener">GitHub</a>
+          <a href="{{ p.linkedin }}" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="mailto:{{ p.email }}">Email</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="ring"></div>
+        <div class="photo-frame">
+          <span class="photo-corner corner-one" aria-hidden="true"></span>
+          <span class="photo-corner corner-two" aria-hidden="true"></span>
+          <span class="photo-corner corner-three" aria-hidden="true"></span>
+          <span class="photo-corner corner-four" aria-hidden="true"></span>
+          <div class="photo-wrap">
+            <div class="photo-crop">
+              <img src="/static/photo.jpg" alt="{{ p.name }}" class="photo" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+              <div class="photo-ph" hidden>Profile photo unavailable</div>
+              <div class="photo-tint" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+        <div class="code">
+          <div class="code-bar">
+            <i></i><i></i><i></i><span id="codeFilename">trainer.py</span>
+            <button class="code-next" id="nextCode" type="button" aria-label="Show next code example">Next sample</button>
+          </div>
+          <pre><code id="codeSnippet" aria-live="off">class AITrainer:
+    topics = ["Python", "Django", "AI/ML"]
+    goal = "Build skills by building projects"
+
+    def mentor(self, learner):
+        return learner.build_and_learn()</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="stats reveal">
+      {% for s in stats %}
+      <div class="stat" role="group" tabindex="0" aria-label="{{ s.value }}{{ s.suffix }} {{ s.label }}">
+        <div class="num"><span class="count" data-to="{{ s.value }}">0</span>{{ s.suffix }}</div>
+        <div class="lbl">{{ s.label }}</div>
+      </div>
+      {% endfor %}
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section reveal">
+      <p class="eyebrow">About me</p>
+      <h3 class="title">Teacher by day, <span class="grad">builder</span> always.</h3>
+      <div class="about-grid">
+        <p class="about-text">{{ p.summary }}</p>
+        <ul class="facts">
+          <li><b>📍 Based in</b> {{ p.location }}</li>
+          <li><b>🏢 Now</b> {{ experience[0].role }}, {{ experience[0].company }}</li>
+          <li><b>🎓 Education</b> MCA, Jabalpur Engineering College</li>
+          <li><b>🗣️ Languages</b> Hindi, English</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="section">
+      <p class="eyebrow reveal">Technical skills</p>
+      <h3 class="title reveal">My <span class="grad">toolkit</span></h3>
+      <div class="grid3">
+        {% for g in skills %}
+        <article class="card tilt reveal">
+          <div class="card-icon">{{ g.icon }}</div>
+          <h4>{{ g.group }}</h4>
+          <div class="chips">
+            {% for i in g["items"] %}<span>{{ i }}</span>{% endfor %}
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee" aria-hidden="true">
+      <div class="track">
+        {% for _ in range(2) %}
+        <span>Python</span><span>Django</span><span>FastAPI</span><span>Google Gemini</span>
+        <span>Prompt Engineering</span><span>MySQL</span><span>REST APIs</span><span>Git &amp; GitHub</span>
+        <span>Generative AI</span><span>C / C++</span>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- AI -->
+    <section id="ai" class="section">
+      <p class="eyebrow reveal">AI trainer</p>
+      <h3 class="title reveal">Putting <span class="grad">generative AI</span> to work</h3>
+      <div class="grid2">
+        {% for a in ai_focus %}
+        <article class="card glow tilt reveal">
+          <span class="num-badge">0{{ loop.index }}</span>
+          <h4>{{ a.title }}</h4>
+          <p>{{ a.text }}</p>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" class="section">
+      <p class="eyebrow reveal">Experience</p>
+      <h3 class="title reveal">Where I've <span class="grad">worked</span></h3>
+      <div class="timeline">
+        {% for e in experience %}
+        <div class="t-item reveal">
+          <span class="t-dot"></span>
+          <div class="t-head">
+            <h4>{{ e.role }}</h4>
+            <span class="period">{{ e.period }}</span>
+          </div>
+          <p class="company">{{ e.company }}</p>
+          {% if e.points %}
+          <ul>{% for pt in e.points %}<li>{{ pt }}</li>{% endfor %}</ul>
+          {% endif %}
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="section">
+      <p class="eyebrow reveal">Projects</p>
+      <h3 class="title reveal">Things I've <span class="grad">built</span></h3>
+      <div class="grid2">
+        {% for pr in projects %}
+        <article class="card project tilt reveal">
+          <h4>{{ pr.name }}</h4>
+          <p class="company">{{ pr.role }}</p>
+          <ul>{% for pt in pr.points %}<li>{{ pt }}</li>{% endfor %}</ul>
+          <div class="chips">{% for t in pr.stack %}<span>{{ t }}</span>{% endfor %}</div>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <!-- STUDY MATERIAL -->
+    <section id="study-material" class="section">
+      <p class="eyebrow reveal">Study resources</p>
+      <h3 class="title reveal">Learn with <span class="grad">these materials</span></h3>
+      <div class="grid3">
+        <a class="card material-card reveal course-card" href="/python-course">
+          <div class="card-icon" aria-hidden="true">📘</div>
+          <h4>Python Zero to Pro: Complete Course</h4>
+          <p>Learn Python step by step with clear lessons, colorful diagrams, code examples, practice projects and review notes.</p>
+          <span class="material-link">Open the Python tutorial <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="card material-card reveal course-card" href="/data-analytics-course">
+          <div class="card-icon" aria-hidden="true">📊</div>
+          <h4>Data Analytics Zero to Pro: Complete Notes</h4>
+          <p>Learn the analytics workflow with colorful diagrams, Excel, SQL and Python examples, real-world cases and a guided capstone.</p>
+          <span class="material-link">Open the Data Analytics course <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="card material-card reveal course-card" href="/full-stack-python-course">
+          <div class="card-icon" aria-hidden="true">🧩</div>
+          <h4>Full Stack Development with Python</h4>
+          <p>Build complete web applications with HTML, CSS, JavaScript, Python, databases, APIs, testing and deployment.</p>
+          <span class="material-link">Open the Full Stack course <span aria-hidden="true">→</span></span>
+        </a>
+        <article class="card material-card reveal">
+          <div class="card-icon" aria-hidden="true">🐍</div>
+          <h4>Python &amp; Web Development</h4>
+          <p>Start with Python fundamentals, then build APIs and backend applications with FastAPI.</p>
+          <div class="material-links">
+            <a class="material-link" href="https://docs.python.org/3/tutorial/" target="_blank" rel="noopener">Python tutorial ↗</a>
+            <a class="material-link" href="https://fastapi.tiangolo.com/tutorial/" target="_blank" rel="noopener">FastAPI tutorial ↗</a>
+          </div>
+        </article>
+        <article class="card material-card reveal">
+          <div class="card-icon" aria-hidden="true">🧠</div>
+          <h4>Machine Learning &amp; Generative AI</h4>
+          <p>Explore practical model-building guides and Gemini API documentation.</p>
+          <div class="material-links">
+            <a class="material-link" href="https://scikit-learn.org/stable/user_guide.html" target="_blank" rel="noopener">Scikit-learn guide ↗</a>
+            <a class="material-link" href="https://ai.google.dev/gemini-api/docs" target="_blank" rel="noopener">Gemini API docs ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education" class="section">
+      <p class="eyebrow reveal">Education &amp; languages</p>
+      <h3 class="title reveal">Learning <span class="grad">foundations</span></h3>
+      <div class="grid2">
+        <div class="card reveal">
+          {% for ed in education %}
+          <div class="edu">
+            <h4>{{ ed.degree }}</h4>
+            <p>{{ ed.school }} · <span class="period">{{ ed.period }}</span></p>
+          </div>
+          {% endfor %}
+        </div>
+        <div class="card reveal">
+          {% for l in languages %}
+          <div class="lang">
+            <div class="lang-head"><b>{{ l.name }}</b><span>{{ l.level }}</span></div>
+            <div class="bar"><i data-w="{{ l.pct }}"></i></div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section">
+      <p class="eyebrow reveal">Contact</p>
+      <h3 class="title reveal">Let's <span class="grad">connect</span></h3>
+      <div class="contact-grid reveal">
+        <div class="contact-info">
+          <p>Looking for a Python / Django / AI trainer or developer? Send me a message.</p>
+          <a href="mailto:{{ p.email }}">✉️ {{ p.email }}</a>
+          <a href="tel:{{ p.phone | replace(' ', '') }}">📞 {{ p.phone }}</a>
+          <a href="{{ p.linkedin }}" target="_blank" rel="noopener">💼 LinkedIn</a>
+          <a href="{{ p.github }}" target="_blank" rel="noopener">💻 GitHub</a>
+        </div>
+        <form id="contactForm" class="card">
+          <input name="name" placeholder="Your name" required minlength="2">
+          <input name="email" type="email" placeholder="Your email" required>
+          <textarea name="message" rows="5" placeholder="How can I help?" required minlength="5"></textarea>
+          <button class="btn" type="submit">Send message</button>
+          <p class="form-msg" id="formMsg"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>© {{ year }} {{ p.name }} · Built with Python &amp; FastAPI</footer>
+  <script src="/static/nav.js?v=responsive-layout"></script>
+  <script src="/static/app.js?v=responsive-layout"></script>
+</body>
+</html>

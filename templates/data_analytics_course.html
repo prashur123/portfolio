@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{% include "_head.html" %}
+  <title>Data Analytics Zero to Pro — {{ p.name }}</title>
+  <meta name="description" content="Colorful, practical data analytics notes covering Excel, SQL, statistics, Python, visualization and real-world projects.">
+</head>
+<body>
+{% include "_nav.html" %}
+  <main class="blog-wrap course-page">
+    <a href="/#study-material" class="back">← Study Material</a>
+    <header class="course-hero">
+      <p class="eyebrow">Data analytics · Complete beginner to project-ready</p>
+      <h1 class="title">Data Analytics <span class="grad">Zero to Pro</span></h1>
+      <p class="blog-sub">A practical set of course notes for turning raw data into clear, useful decisions. Learn the workflow first, then build your skills with spreadsheets, SQL, statistics, Python and dashboards.</p>
+      <div class="course-kicker">
+        <span>Beginner friendly</span><span>Excel · SQL · Python</span><span>Diagrams &amp; examples</span><span>Projects &amp; practice</span>
+      </div>
+    </header>
+
+    <section class="course-roadmap" aria-labelledby="analytics-roadmap-title">
+      <p class="eyebrow">Your learning roadmap</p>
+      <h2 id="analytics-roadmap-title">From a business question to a confident decision</h2>
+      <p class="course-roadmap-intro">Start with the problem, not the software. Each tool in this course helps answer a different part of the same question: what happened, why, and what should we do next?</p>
+      <div class="course-levels">
+        <article class="course-level level-beginner">
+          <span class="course-level-number">01</span><h3>Understand</h3>
+          <p>Frame questions, metrics and the decision your analysis will support.</p>
+          <small>Analytics types · KPIs · data literacy · privacy</small>
+        </article>
+        <article class="course-level level-core">
+          <span class="course-level-number">02</span><h3>Prepare</h3>
+          <p>Find, inspect, clean and document trustworthy data.</p>
+          <small>Sources · spreadsheets · SQL · data quality</small>
+        </article>
+        <article class="course-level level-advanced">
+          <span class="course-level-number">03</span><h3>Analyze</h3>
+          <p>Use statistics and code to discover patterns and test ideas.</p>
+          <small>EDA · probability · Pandas · experiments</small>
+        </article>
+        <article class="course-level level-project">
+          <span class="course-level-number">04</span><h3>Communicate</h3>
+          <p>Present evidence clearly and recommend a measurable next step.</p>
+          <small>Charts · dashboards · storytelling · capstone</small>
+        </article>
+      </div>
+      <div class="course-flow" aria-label="Analytics workflow">
+        <div class="course-step">Ask<small>Define the decision</small></div><span class="course-arrow" aria-hidden="true">→</span>
+        <div class="course-step">Collect<small>Find relevant data</small></div><span class="course-arrow" aria-hidden="true">→</span>
+        <div class="course-step">Prepare<small>Check and clean</small></div><span class="course-arrow" aria-hidden="true">→</span>
+        <div class="course-step">Analyze<small>Test and explain</small></div><span class="course-arrow" aria-hidden="true">→</span>
+        <div class="course-step">Act<small>Share, decide, measure</small></div>
+      </div>
+    </section>
+
+    <div class="course-layout">
+      <nav class="course-toc" aria-label="Data Analytics course chapters">
+        <strong>LEARNING PATH</strong>
+        <a href="#start">Getting started</a>
+        <a href="#chapter-1">01 · Analytics foundations</a>
+        <a href="#chapter-2">02 · Data and quality</a>
+        <a href="#chapter-3">03 · Spreadsheet analysis</a>
+        <a href="#chapter-4">04 · SQL essentials</a>
+        <a href="#chapter-5">05 · Statistics and EDA</a>
+        <a href="#chapter-6">06 · Python and Pandas</a>
+        <a href="#chapter-7">07 · Visualizing data</a>
+        <a href="#chapter-8">08 · Advanced analysis</a>
+        <a href="#chapter-9">09 · Capstone project</a>
+        <a href="#quick-reference">Quick reference</a>
+      </nav>
+
+      <div class="course-content">
+        <section class="card course-chapter" id="start">
+          <p class="eyebrow">Before lesson one</p>
+          <h2>How to use these notes</h2>
+          <p>Data analytics is the practice of inspecting and interpreting data to answer questions and support decisions. You do not need to master every tool before you begin. Follow the workflow, practice each idea on a small dataset, and explain what the result means in plain language.</p>
+          <div class="course-grid">
+            <div class="course-note"><h4>What you will need</h4><p>A spreadsheet application, a SQL database such as SQLite, and Python with Jupyter Notebook are useful. You can learn the concepts before installing every tool.</p></div>
+            <div class="course-note cyan"><h4>Keep a data diary</h4><p>Write down the question, source, assumptions, cleaning steps and decisions. This makes the work reproducible and helps others review it.</p></div>
+          </div>
+          <div class="course-callout"><b>Good analysis is useful analysis.</b> A complicated chart or model is not a goal by itself. The goal is a reliable answer that helps someone choose what to do next.</div>
+          <div class="course-world"><b>Running example · The neighborhood cafe</b><p>Throughout the notes, imagine a cafe owner who wants to know why weekday revenue has fallen and whether a lunch promotion would help. Example data includes orders, dates, products, prices and customer visits.</p></div>
+        </section>
+
+        <section class="card course-chapter" id="chapter-1">
+          <p class="eyebrow">Level 1 · Foundations · Chapter 01</p>
+          <h2>Analytics thinking and business questions</h2>
+          <div class="course-topiclist"><span>Topics in this lesson</span><b>Descriptive · diagnostic · predictive · prescriptive · questions · metrics · KPIs · dimensions</b></div>
+          <p>Analytics connects a question to evidence and then to an action. A vague request such as “show me sales” becomes more useful when you identify who needs the answer, what decision they face and how success will be measured.</p>
+          <div class="course-table-wrap"><table class="course-table"><thead><tr><th>Analytics type</th><th>Question</th><th>Cafe example</th></tr></thead><tbody>
+            <tr><td>Descriptive</td><td>What happened?</td><td>Weekday revenue fell 12% this month.</td></tr>
+            <tr><td>Diagnostic</td><td>Why might it have happened?</td><td>Fewer lunch visits explain most of the decline.</td></tr>
+            <tr><td>Predictive</td><td>What may happen next?</td><td>Estimate next month's demand using past patterns.</td></tr>
+            <tr><td>Prescriptive</td><td>What could we do?</td><td>Test a lunch offer and compare its net impact.</td></tr>
+          </tbody></table></div>
+          <h3>Turn a broad request into an answerable question</h3>
+          <div class="course-flow" aria-label="Question framing steps">
+            <div class="course-step">Stakeholder<small>Who needs the answer?</small></div><span class="course-arrow" aria-hidden="true">→</span>
+            <div class="course-step">Decision<small>What might change?</small></div><span class="course-arrow" aria-hidden="true">→</span>
+            <div class="course-step">Metric<small>How will we measure it?</small></div><span class="course-arrow" aria-hidden="true">→</span>
+            <div class="course-step">Evidence<small>Which data can answer it?</small></div>
+          </div>
+          <h3>Metrics, KPIs and dimensions</h3>
+          <p>A <b>metric</b> is a measurable value. A <b>key performance indicator (KPI)</b> is a metric connected to an important goal. A <b>dimension</b> describes how to group a metric, such as date, store, product or channel.</p>
+          <div class="course-grid">
+            <div class="course-note"><h4>Revenue is not the whole story</h4><p>Revenue = quantity sold × price. Also examine order count, average order value, gross margin, repeat visits and refunds. More sales can still mean less profit.</p></div>
+            <div class="course-note pink"><h4>Define every metric</h4><p>Agree on its formula, time period, exclusions and data owner. “Active customer” can mean different things to different teams unless you define it.</p></div>
+          </div>
+          <div class="course-check"><b>Try it:</b> Rewrite “Which product is best?” as a question with a time period, a comparison and a metric such as units sold or gross margin.</div>
+        </section>
+
+        <section class="card course-chapter" id="chapter-2">
+          <p class="eyebrow">Level 1 · Foundations · Chapter 02</p>
+          <h2>Data types, sources and quality</h2>
+          <div class="course-topiclist"><span>Topics in this lesson</span><b>Rows · columns · structured and unstructured data · data types · collection · quality · privacy</b></div>
+          <p>A dataset is commonly arranged as rows and columns. Each row represents an observation (for example, one order); each column represents an attribute (order date, product, quantity or amount). Confirm what one row means before calculating anything.</p>
+          <div class="course-table-wrap"><table class="course-table"><thead><tr><th>Type</th><th>Examples</th><th>Useful checks</th></tr></thead><tbody>
+            <tr><td>Numeric</td><td>Quantity, price, temperature</td><td>Range, units, decimals, impossible values</td></tr>
+            <tr><td>Categorical</td><td>Product, city, payment method</td><td>Spelling, unexpected labels, category meaning</td></tr>
+            <tr><td>Date and time</td><td>Order timestamp, delivery date</td><td>Time zone, format, valid range, missing dates</td></tr>
+            <tr><td>Text</td><td>Feedback, support message</td><td>Encoding, sensitive details, language and context</td></tr>
+          </tbody></table></div>
+          <h3>Assess data quality before analysis</h3>
+          <div class="course-grid">
+            <div class="course-note"><h4>Completeness</h4><p>Are required fields populated? Missing data can be meaningful; do not automatically replace every blank with zero.</p></div>
+            <div class="course-note cyan"><h4>Accuracy and validity</h4><p>Do values match reality and allowed rules? A negative quantity or a future order date may signal an error.</p></div>
+            <div class="course-note pink"><h4>Consistency</h4><p>Are units, names, date formats and category labels standardized across files and systems?</p></div>
+            <div class="course-note"><h4>Uniqueness and timeliness</h4><p>Are duplicate records present? Is the extract fresh enough for the decision being made?</p></div>
+          </div>
+          <div class="course-flow" aria-label="Data quality checks">
+            <div class="course-step">Profile<small>Shape, types, missingness</small></div><span class="course-arrow" aria-hidden="true">→</span>
+            <div class="course-step">Validate<small>Rules and ranges</small></div><span class="course-arrow" aria-hidden="true">→</span>
+            <div class="course-step">Resolve<small>Fix or document issues</small></div><span class="course-arrow" aria-hidden="true">→</span>
+            <div class="course-step">Recheck<small>Confirm the changes</small></div>
+          </div>
+          <div class="course-callout warn"><b>Protect people and data:</b> collect only what is needed, remove or mask personal identifiers where possible, restrict access, and follow your organization’s privacy and retention rules.</div>
+          <div class="course-world"><b>Real-world example · Duplicate cafe orders</b><p>A payment retry creates two rows with the same order ID. Summing both rows inflates revenue. Check the key, investigate the source, document the deduplication rule and compare totals before and after.</p></div>
+          <div class="course-check"><b>Try it:</b> For a table of orders, state what one row represents, propose a unique key and list three validation rules.</div>
+        </section>
+
+        <section class="card course-chapter" id="chapter-3">
+          <p class="eyebrow">Level 2 · Prepare · Chapter 03</p>
+          <h2>Spreadsheet analysis with Excel</h2>
+          <div class="course-topiclist"><span>Topics in this lesson</span><b>Tables · sorting and filtering · formulas · lookup · conditional aggregation · pivot tables · charts</b></div>
+          <p>Spreadsheets are excellent for quick inspection, small-to-medium tabular analysis and communicating with spreadsheet users. Keep raw data intact, make a clean working copy and use a structured table with one header row.</p>
+          <h3>Useful formulas and safe habits</h3>
+          <div class="course-table-wrap"><table class="course-table"><thead><tr><th>Task</th><th>Example formula</th><th>What it does</th></tr></thead><tbody>
+            <tr><td>Total revenue</td><td><code>=SUM(Table1[Revenue])</code></td><td>Adds values in the Revenue column.</td></tr>
+            <tr><td>Average order</td><td><code>=AVERAGE(Table1[Revenue])</code></td><td>Calculates the arithmetic mean.</td></tr>
+            <tr><td>Revenue by product</td><td><code>=SUMIFS(Table1[Revenue],Table1[Product],A2)</code></td><td>Adds revenue matching a product.</td></tr>
+            <tr><td>Find a category</td><td><code>=XLOOKUP(A2,Products[ID],Products[Category],"Not found")</code></td><td>Looks up a matching value in a reference table.</td></tr>
+          </tbody></table></div>
+          <p>Function names and separators can vary by spreadsheet version and locale. Check the result on a few known rows before filling a formula down.</p>
+          <h3>Summarize with a PivotTable</h3>
+          <ol>
+            <li>Select the complete, consistently shaped table and insert a PivotTable.</li>
+            <li>Place a dimension such as month or product in Rows.</li>
+            <li>Place a measure such as revenue in Values and select the right aggregation.</li>
+            <li>Add a filter or slicer for a useful segment; label the units and time period.</li>
+          </ol>
+          <div class="course-callout"><b>Watch out:</b> a spreadsheet may silently treat numbers as text, dates as locale-specific strings, or blanks as zeros. Verify data types and totals before trusting a chart.</div>
+          <div class="course-world"><b>Real-world example · Cafe shift planning</b><p>A PivotTable groups order count and revenue by weekday and hour. The manager spots a lunchtime rush and can compare staffing needs with average order volume rather than relying on a single busy day.</p></div>
+          <div class="course-check"><b>Try it:</b> Create a pivot summary of revenue by product and month. Add a chart and write one sentence that accurately describes what it shows.</div>
+        </section>
+
+        <section class="card course-chapter" id="chapter-4">
+          <p class="eyebrow">Level 2 · Prepare · Chapter 04</p>
+          <h2>SQL essentials for analysis</h2>
+          <div class="course-topiclist"><span>Topics in this lesson</span><b>SELECT · WHERE · CASE · GROUP BY · HAVING · JOIN · subqueries · CTEs · window functions</b></div>
+          <p>SQL retrieves and summarizes data stored in relational databases. A table has rows and columns; a primary key identifies a row, and a foreign key connects related tables. SQL results are not guaranteed to have an order unless you request one.</p>
+          <h3>Filter, calculate and group</h3>
+          <pre><code>SELECT
+    product,
+    SUM(quantity * unit_price) AS revenue,
+    COUNT(DISTINCT order_id) AS orders
+FROM order_items
+WHERE order_date &gt;= '2026-01-01'
+  AND order_date &lt; '2026-02-01'
+GROUP BY product
+HAVING SUM(quantity * unit_price) &gt; 100
+ORDER BY revenue DESC;</code></pre>
+          <p><code>WHERE</code> filters rows before grouping; <code>HAVING</code> filters grouped results. Use an inclusive start and exclusive end for date ranges to avoid missing times on the final day.</p>
+          <h3>Join tables using their relationship</h3>
+          <div class="course-flow" aria-label="Relational data join">
+            <div class="course-step">orders<small>order_id · customer_id</small></div><span class="course-arrow" aria-hidden="true">↔</span>
+            <div class="course-step">order_items<small>order_id · product_id</small></div><span class="course-arrow" aria-hidden="true">↔</span>
+            <div class="course-step">products<small>product_id · category</small></div>
+          </div>
+          <pre><code>SELECT o.order_date, p.category, SUM(i.quantity * i.unit_price) AS revenue
+FROM orders AS o
+JOIN order_items AS i ON i.order_id = o.order_id
+JOIN products AS p ON p.product_id = i.product_id
+GROUP BY o.order_date, p.category;</code></pre>
+          <p>An <code>INNER JOIN</code> keeps matching records. A <code>LEFT JOIN</code> keeps every row from the left table and adds matches when available. Before joining, check whether keys are unique: a one-to-many join can increase row counts and double-count measures if the grain is misunderstood.</p>
+          <h3>Use CTEs to make analysis readable</h3>
+          <pre><code>WITH daily_sales AS (
+    SELECT order_date, SUM(quantity * unit_price) AS revenue
+    FROM order_items
+    GROUP BY order_date
+)
+SELECT order_date, revenue,
+       AVG(revenue) OVER (
+           ORDER BY order_date ROWS BETWEEN 6 PRECEDING AND CURRENT ROW
+       ) AS seven_day_average
+FROM daily_sales
+ORDER BY order_date;</code></pre>
+          <div class="course-callout warn"><b>Reliable SQL:</b> select only the columns you need, check row counts after joins, handle <code>NULL</code> with explicit logic, and use parameterized queries when values come from users or applications.</div>
+          <div class="course-world"><b>Real-world example · Repeat customers</b><p>Join orders to customers, group by customer ID, and count distinct order dates. Define “repeat” (for example, two or more completed orders in 90 days) before reporting the result.</p></div>
+          <div class="course-check"><b>Try it:</b> Write a query for monthly order count and revenue. Add a category breakdown and verify that the total matches the ungrouped total.</div>
+        </section>
+
+        <section class="card course-chapter" id="chapter-5">
+          <p class="eyebrow">Level 3 · Analyze · Chapter 05</p>
+          <h2>Statistics and exploratory data analysis</h2>
+          <div class="course-topiclist"><span>Topics in this lesson</span><b>Mean · median · spread · distributions · outliers · sampling · correlation · uncertainty</b></div>
+          <p>Exploratory data analysis (EDA) helps you understand the shape, quality and relationships in a dataset before drawing conclusions. Start with counts and simple summaries; investigate surprising patterns rather than assuming they are errors or discoveries.</p>
+          <div class="course-table-wrap"><table class="course-table"><thead><tr><th>Measure</th><th>Meaning</th><th>When it helps</th></tr></thead><tbody>
+            <tr><td>Mean</td><td>Sum divided by count</td><td>Useful for balanced numeric data; sensitive to extreme values.</td></tr>
+            <tr><td>Median</td><td>Middle value after sorting</td><td>Often better for skewed values such as customer spend.</td></tr>
+            <tr><td>Range / IQR</td><td>Spread; IQR covers the middle 50%</td><td>Shows variability and helps flag unusual values for review.</td></tr>
+            <tr><td>Standard deviation</td><td>Typical distance from the mean</td><td>Summarizes spread when the distribution and context suit it.</td></tr>
+          </tbody></table></div>
+          <h3>A reliable first-pass EDA</h3>
+          <div class="course-flow" aria-label="Exploratory analysis sequence">
+            <div class="course-step">Shape<small>Rows, columns, grain</small></div><span class="course-arrow" aria-hidden="true">→</span>
+            <div class="course-step">Quality<small>Missing, duplicate, types</small></div><span class="course-arrow" aria-hidden="true">→</span>
+            <div class="course-step">Univariate<small>Counts and distributions</small></div><span class="course-arrow" aria-hidden="true">→</span>
+            <div class="course-step">Relationships<small>Compare meaningful groups</small></div>
+          </div>
+          <p>For categories, inspect counts and proportions. For numeric values, inspect a histogram or box plot, plus median and spread. Compare groups using consistent periods and denominators.</p>
+          <div class="course-grid">
+            <div class="course-note"><h4>Correlation is not causation</h4><p>Two measures may move together because of seasonality, a third factor, selection bias or coincidence. A correlation alone does not establish that one caused the other.</p></div>
+            <div class="course-note pink"><h4>Samples carry uncertainty</h4><p>A result from a small or unrepresentative sample may not describe everyone. Record who was included, how they were selected and what uncertainty remains.</p></div>
+          </div>
+          <div class="course-world"><b>Real-world example · Average order value</b><p>A few catering orders can pull the mean spend sharply upward. Compare mean and median, view the distribution, and report order count so the cafe owner sees both typical behavior and the effect of large orders.</p></div>
+          <div class="course-check"><b>Try it:</b> A dataset has 100 orders and one very large order. Explain how the mean and median may differ, and which extra chart or statistic you would inspect.</div>
+        </section>
+
+        <section class="card course-chapter" id="chapter-6">
+          <p class="eyebrow">Level 3 · Analyze · Chapter 06</p>
+          <h2>Python for data analysis</h2>
+          <div class="course-topiclist"><span>Topics in this lesson</span><b>Jupyter · NumPy · Pandas · loading · inspection · cleaning · grouping · merging · reproducibility</b></div>
+          <p>Python is useful when analysis needs repeatable steps, larger or multiple files, or more control than a spreadsheet provides. A notebook combines code, output and explanations; keep cells small and rerun from top to bottom before sharing.</p>
+          <h3>Load, inspect and summarize with Pandas</h3>
+          <pre><code>import pandas as pd
+
+orders = pd.read_csv("orders.csv", parse_dates=["order_date"])
+print(orders.shape)
+print(orders.dtypes)
+print(orders.isna().sum())
+print(orders.head())
+
+orders["revenue"] = orders["quantity"] * orders["unit_price"]
+daily = (
+    orders.groupby(orders["order_date"].dt.date, as_index=False)
+    .agg(revenue=("revenue", "sum"),
+         orders=("order_id", "nunique"))
+)</code></pre>
+          <p>Use <code>head()</code> to inspect examples, <code>shape</code> for dimensions, <code>dtypes</code> for types and <code>isna().sum()</code> for missing values. These quick checks do not replace validation against business rules.</p>
+          <h3>Clean with explicit, reviewable rules</h3>
+          <pre><code>orders["product"] = orders["product"].str.strip().str.lower()
+orders = orders.drop_duplicates(subset=["order_id", "product"])
+valid = orders["quantity"].gt(0) &amp; orders["unit_price"].ge(0)
+clean_orders = orders.loc[valid].copy()
+
+by_product = (
+    clean_orders.groupby("product", as_index=False)
+    .agg(units=("quantity", "sum"),
+         revenue=("revenue", "sum"))
+    .sort_values("revenue", ascending=False)
+)</code></pre>
+          <div class="course-callout warn"><b>Do not clean blindly:</b> deduplication keys, missing-value handling and outlier rules depend on what each row means. Preserve the raw file, document choices and compare before/after counts and totals.</div>
+          <div class="course-world"><b>Real-world example · Many daily exports</b><p>Read each daily CSV, standardize column names and dates, append the rows, validate the combined data and generate one monthly summary. Automating the same documented steps reduces copy-paste mistakes.</p></div>
+          <div class="course-check"><b>Try it:</b> Load a small CSV, check its dimensions and missing values, calculate a new column, then group by one category and report the row counts before and after cleaning.</div>
+        </section>
+
+        <section class="card course-chapter" id="chapter-7">
+          <p class="eyebrow">Level 4 · Communicate · Chapter 07</p>
+          <h2>Data visualization and dashboards</h2>
+          <div class="course-topiclist"><span>Topics in this lesson</span><b>Chart choice · scales · labels · color · accessibility · dashboards · narrative</b></div>
+          <p>A chart should make a comparison or pattern easier to see. Choose the simplest chart that answers the question, label units and periods, and show enough context that someone can interpret it without guessing.</p>
+          <div class="course-table-wrap"><table class="course-table"><thead><tr><th>Question</th><th>Chart to consider</th><th>Watch for</th></tr></thead><tbody>
+            <tr><td>How does a measure change over time?</td><td>Line chart</td><td>Consistent time intervals; avoid connecting unrelated categories.</td></tr>
+            <tr><td>How do categories compare?</td><td>Sorted bar chart</td><td>Start bars at zero for fair magnitude comparisons.</td></tr>
+            <tr><td>How is a numeric value distributed?</td><td>Histogram or box plot</td><td>Bin choices and outliers can change the impression.</td></tr>
+            <tr><td>How do two numeric measures relate?</td><td>Scatter plot</td><td>Look for overplotting and do not imply causation.</td></tr>
+            <tr><td>How does a total break into parts?</td><td>Stacked bar; sometimes a small pie</td><td>Many slices or time comparisons are hard to read.</td></tr>
+          </tbody></table></div>
+          <h3>A dashboard answers a defined need</h3>
+          <div class="course-grid">
+            <div class="course-note"><h4>Lead with the important view</h4><p>Put the main KPI and its comparison near the top. Add a date range and a clear definition, then allow useful filters.</p></div>
+            <div class="course-note cyan"><h4>Make it readable</h4><p>Use descriptive titles, units, accessible contrast and consistent colors. Avoid decorative effects that hide values or distort scale.</p></div>
+          </div>
+          <div class="course-flow" aria-label="Data storytelling structure">
+            <div class="course-step">Context<small>What question matters?</small></div><span class="course-arrow" aria-hidden="true">→</span>
+            <div class="course-step">Evidence<small>What does the data show?</small></div><span class="course-arrow" aria-hidden="true">→</span>
+            <div class="course-step">Meaning<small>Why does it matter?</small></div><span class="course-arrow" aria-hidden="true">→</span>
+            <div class="course-step">Action<small>What should happen next?</small></div>
+          </div>
+          <div class="course-world"><b>Real-world example · A cafe weekly dashboard</b><p>Show weekly revenue against the prior week, orders by weekday, top products by gross margin and a note about a changed opening hour. The note prevents readers from mistaking the schedule change for a customer trend.</p></div>
+          <div class="course-check"><b>Try it:</b> Pick one question from the chart table, sketch a chart and write a title that states the takeaway without overstating the evidence.</div>
+        </section>
+
+        <section class="card course-chapter" id="chapter-8">
+          <p class="eyebrow">Level 4 · Extend your analysis · Chapter 08</p>
+          <h2>Experiments, funnels and forecasting</h2>
+          <div class="course-topiclist"><span>Topics in this lesson</span><b>Segmentation · funnels · cohorts · A/B tests · forecasting · assumptions · guardrails</b></div>
+          <p>These methods extend basic reporting. Use them only when their assumptions fit the question and data. A more advanced technique cannot repair a poorly defined metric or biased collection process.</p>
+          <h3>Common analysis patterns</h3>
+          <div class="course-grid">
+            <div class="course-note"><h4>Segmentation</h4><p>Compare meaningful groups such as new versus returning customers. Choose segments before interpreting results and avoid slicing until a random pattern looks exciting.</p></div>
+            <div class="course-note cyan"><h4>Funnel</h4><p>Measure progression through ordered steps, such as visit → menu view → order → payment. Define the eligible population and time window for each conversion rate.</p></div>
+            <div class="course-note pink"><h4>Cohort</h4><p>Group people by a shared starting event or period, then compare behavior over time. Ensure cohorts have comparable observation windows.</p></div>
+            <div class="course-note"><h4>Forecast</h4><p>Use historical patterns to estimate future values. Account for seasonality and known changes, compare against a simple baseline and communicate uncertainty.</p></div>
+          </div>
+          <h3>Design a responsible A/B test</h3>
+          <div class="course-flow" aria-label="Experiment workflow">
+            <div class="course-step">Hypothesis<small>What change and why?</small></div><span class="course-arrow" aria-hidden="true">→</span>
+            <div class="course-step">Assign fairly<small>Comparable groups</small></div><span class="course-arrow" aria-hidden="true">→</span>
+            <div class="course-step">Measure<small>Metric and guardrails</small></div><span class="course-arrow" aria-hidden="true">→</span>
+            <div class="course-step">Decide<small>Effect, uncertainty, costs</small></div>
+          </div>
+          <p>For a promotion test, define the primary outcome (for example, gross profit per eligible customer), guardrails (refunds or wait time), assignment method and duration in advance. A higher conversion rate may not be a win if the discount reduces profit.</p>
+          <div class="course-callout warn"><b>Be cautious with conclusions:</b> small samples, multiple comparisons, seasonality and non-random assignment can produce misleading results. Involve a statistician or domain expert when decisions have high impact.</div>
+          <div class="course-world"><b>Real-world example · Testing a lunch offer</b><p>Compare a randomly assigned offer group with a control group over the same weekdays. Track profit per eligible visitor and customer experience, not only coupon redemption. Check that the groups and time periods are comparable.</p></div>
+          <div class="course-check"><b>Try it:</b> Draft a one-sentence hypothesis for a cafe promotion. Name one primary metric, one guardrail and one reason the result might be biased.</div>
+        </section>
+
+        <section class="card course-chapter" id="chapter-9">
+          <p class="eyebrow">Project-ready · Chapter 09</p>
+          <h2>Capstone: find the reason weekday revenue fell</h2>
+          <div class="course-topiclist"><span>Scenario</span><b>The cafe owner wants evidence-based next steps, not just another chart.</b></div>
+          <h3>Project brief</h3>
+          <p>Analyze three months of order data to understand a reported weekday revenue drop. Find whether the change is driven by fewer visits, smaller orders, product mix, opening hours or a data issue. Recommend a next step and state what evidence would change your mind.</p>
+          <div class="course-flow" aria-label="Capstone project stages">
+            <div class="course-step">1 · Scope<small>Question, KPI, period</small></div><span class="course-arrow" aria-hidden="true">→</span>
+            <div class="course-step">2 · Prepare<small>Profile, clean, document</small></div><span class="course-arrow" aria-hidden="true">→</span>
+            <div class="course-step">3 · Analyze<small>Trend, segment, validate</small></div><span class="course-arrow" aria-hidden="true">→</span>
+            <div class="course-step">4 · Share<small>Finding, caveat, action</small></div>
+          </div>
+          <ol>
+            <li><b>Frame:</b> define weekday revenue, comparison period, currency, included transactions and the decision the owner can make.</li>
+            <li><b>Inspect:</b> identify table grain, keys, date range, missingness, duplicates, refunds and changes to opening hours.</li>
+            <li><b>Prepare:</b> document valid records, date handling and any exclusions. Keep a reproducible copy of each transformation.</li>
+            <li><b>Analyze:</b> compare revenue, order count and average order value by weekday and week. Break down by product and hour where data supports it.</li>
+            <li><b>Validate:</b> reconcile totals with a trusted source, check row counts and test whether a small number of large orders explain the trend.</li>
+            <li><b>Communicate:</b> show two or three purposeful charts, summarize the evidence, state limitations and recommend a measured next step.</li>
+          </ol>
+          <h3>Deliverables checklist</h3>
+          <div class="course-grid">
+            <div class="course-note"><h4>Analysis</h4><p>Clean dataset or query, notebook or workbook, metric definitions, validation notes and reproducible steps.</p></div>
+            <div class="course-note cyan"><h4>Story</h4><p>One-page summary or dashboard, key finding, uncertainty, recommended action and how you would measure the outcome.</p></div>
+          </div>
+          <div class="course-callout"><b>Model answer structure:</b> “Weekday revenue was X% lower than the comparison period. Most of the difference came from [supported driver]. We checked [validation]. Because [limitation], I recommend [small next step] and would track [metric] for [period].” Replace every placeholder with verified results; do not invent findings.</div>
+          <div class="course-check"><b>Portfolio tip:</b> Use a public or synthetic dataset, remove personal data, explain your assumptions, and show the question-to-decision process—not just a screenshot of a chart.</div>
+        </section>
+
+        <section class="card course-chapter" id="quick-reference">
+          <p class="eyebrow">Review notes</p>
+          <h2>Quick reference and analyst checklist</h2>
+          <div class="course-grid">
+            <div class="course-note"><h4>Before you analyze</h4><p>Who needs the answer? What decision will it support? What exactly is one row? How is the metric defined?</p></div>
+            <div class="course-note cyan"><h4>Before you trust a result</h4><p>Are types, dates, missingness, duplicates, joins and totals checked? Are assumptions documented?</p></div>
+            <div class="course-note pink"><h4>Before you share</h4><p>Does each chart answer a question? Are labels, periods and units clear? Is uncertainty stated?</p></div>
+            <div class="course-note"><h4>After you recommend</h4><p>Who will act? What will be measured next? When should the result be reviewed?</p></div>
+          </div>
+          <div class="course-table-wrap"><table class="course-table"><thead><tr><th>Tool</th><th>Best starting use</th><th>Next skill</th></tr></thead><tbody>
+            <tr><td>Excel / Sheets</td><td>Inspect, filter and summarize a table</td><td>PivotTables, formulas, validation</td></tr>
+            <tr><td>SQL</td><td>Query and join structured tables</td><td>CTEs, windows, query validation</td></tr>
+            <tr><td>Python / Pandas</td><td>Repeatable cleaning and analysis</td><td>Functions, notebooks, visualizations</td></tr>
+            <tr><td>BI dashboards</td><td>Monitor shared metrics and trends</td><td>Metric definitions, audience, accessibility</td></tr>
+          </tbody></table></div>
+          <div class="course-flow" aria-label="Final analytics checklist">
+            <div class="course-step">Question<small>Clear and actionable</small></div><span class="course-arrow" aria-hidden="true">→</span>
+            <div class="course-step">Data<small>Relevant and checked</small></div><span class="course-arrow" aria-hidden="true">→</span>
+            <div class="course-step">Evidence<small>Reproducible and fair</small></div><span class="course-arrow" aria-hidden="true">→</span>
+            <div class="course-step">Decision<small>Owned and measurable</small></div>
+          </div>
+          <p>Keep asking: “What would I need to see to change this conclusion?” That question makes analysis more careful, transparent and useful.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer>© {{ year }} {{ p.name }} · Built with Python &amp; FastAPI</footer>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{% include "_head.html" %}
+  <title>Blog — {{ p.name }}</title>
+  <meta name="description" content="Practical guides on Python, Django, FastAPI, Generative AI and AI careers by {{ p.name }}.">
+</head>
+<body>
+{% include "_nav.html" %}
+  <main class="blog-wrap">
+    <p class="eyebrow">Blog</p>
+    <h1 class="title">Ideas, tutorials <span class="grad">&amp; career advice.</span></h1>
+    <p class="blog-sub">Practical guides on learning Python, building with Django and FastAPI, using generative AI, and breaking into tech — from a trainer who teaches job-ready developers.</p>
+
+    <div class="blog-tools">
+      <input id="blogSearch" type="search" placeholder="Search articles…" aria-label="Search articles">
+    </div>
+    <div class="tag-row" id="tagRow">
+      <button class="tag active" data-tag="All">All</button>
+      {% for t in tags %}<button class="tag" data-tag="{{ t }}">{{ t }}</button>{% endfor %}
+    </div>
+
+    <div class="post-grid" id="postGrid">
+      {% for post in posts %}
+      <a class="post-card card tilt reveal" href="/blog/{{ post.slug }}" data-tags="{{ post.tags | join('|') }}" data-text="{{ (post.title ~ ' ' ~ post.excerpt) | lower }}">
+        <div class="post-emoji">{{ post.emoji }}</div>
+        <div class="post-meta">{{ post.date }} · {{ post.read }} min read</div>
+        <h4>{{ post.title }}</h4>
+        <p>{{ post.excerpt }}</p>
+        <div class="chips">{% for t in post.tags[:3] %}<span>{{ t }}</span>{% endfor %}</div>
+        <span class="read-more">Read article →</span>
+      </a>
+      {% endfor %}
+    </div>
+    <p class="no-results" id="noResults" hidden>No articles match. Try another topic.</p>
+  </main>
+  <footer>© {{ year }} {{ p.name }} · Built with Python &amp; FastAPI</footer>
+  <script src="/static/blog.js?v=responsive-layout"></script>
+</body>
+</html>

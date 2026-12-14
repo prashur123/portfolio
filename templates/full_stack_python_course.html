@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{% include "_head.html" %}
+  <title>Full Stack Development with Python — {{ p.name }}</title>
+  <meta name="description" content="Colorful, practical full-stack Python notes with HTML, CSS, JavaScript, APIs, databases, testing, deployment and real-world examples.">
+</head>
+<body>
+{% include "_nav.html" %}
+  <main class="blog-wrap course-page">
+    <a href="/#study-material" class="back">← Study Material</a>
+    <header class="course-hero">
+      <p class="eyebrow">Full Stack Python · From web basics to deployment</p>
+      <h1 class="title">Build the <span class="grad">whole web app</span></h1>
+      <p class="blog-sub">Learn how a browser interface, Python application, API and database work together. These original study notes use small examples, colorful diagrams and a practical project path so you can understand each layer before connecting them.</p>
+      <div class="course-kicker">
+        <span>Beginner friendly</span><span>HTML · CSS · JavaScript</span><span>Python · FastAPI</span><span>Database · Testing · Deployment</span>
+      </div>
+    </header>
+
+    <section class="course-roadmap" aria-labelledby="fullstack-roadmap-title">
+      <p class="eyebrow">Your full-stack roadmap</p>
+      <h2 id="fullstack-roadmap-title">Follow one request through every layer</h2>
+      <p class="course-roadmap-intro">A full-stack developer understands how the visible page, server-side rules and persistent data fit together. Build a small vertical slice first, then improve it one layer at a time.</p>
+      <div class="course-levels">
+        <article class="course-level level-beginner">
+          <span class="course-level-number">01</span><h3>Browser</h3>
+          <p>Structure and style an accessible, responsive page.</p>
+          <small>HTML · CSS · JavaScript · forms · browser tools</small>
+        </article>
+        <article class="course-level level-core">
+          <span class="course-level-number">02</span><h3>Backend</h3>
+          <p>Receive requests, validate input and apply business rules.</p>
+          <small>Python · HTTP · routes · APIs · errors</small>
+        </article>
+        <article class="course-level level-advanced">
+          <span class="course-level-number">03</span><h3>Data</h3>
+          <p>Store, retrieve and protect application records.</p>
+          <small>SQL · relational design · migrations · auth</small>
+        </article>
+        <article class="course-level level-project">
+          <span class="course-level-number">04</span><h3>Ship</h3>
+          <p>Test the system, deploy it and keep it maintainable.</p>
+          <small>Git · tests · configuration · deployment</small>
+        </article>
+      </div>
+      <div class="course-flow" aria-label="Full-stack request flow">
+        <div class="course-step">Browser<small>Form or button</small></div><span class="course-arrow" aria-hidden="true">→</span>
+        <div class="course-step">HTTP request<small>Method, URL, data</small></div><span class="course-arrow" aria-hidden="true">→</span>
+        <div class="course-step">Python app<small>Validate and apply rules</small></div><span class="course-arrow" aria-hidden="true">→</span>
+        <div class="course-step">Database<small>Read or save records</small></div><span class="course-arrow" aria-hidden="true">→</span>
+        <div class="course-step">Response<small>HTML or JSON</small></div>
+      </div>
+    </section>
+
+    <div class="course-layout">
+      <nav class="course-toc" aria-label="Full Stack course chapters">
+        <strong>LEARNING PATH</strong>
+        <a href="#start">Getting started</a>
+        <a href="#chapter-1">01 · How the web works</a>
+        <a href="#chapter-2">02 · HTML and accessibility</a>
+        <a href="#chapter-3">03 · CSS and responsive design</a>
+        <a href="#chapter-4">04 · JavaScript and browser UX</a>
+        <a href="#chapter-5">05 · HTTP and API design</a>
+        <a href="#chapter-6">06 · Python backend with FastAPI</a>
+        <a href="#chapter-7">07 · SQL and data persistence</a>
+        <a href="#chapter-8">08 · Authentication and safety</a>
+        <a href="#chapter-9">09 · Testing and debugging</a>
+        <a href="#chapter-10">10 · Deployment and capstone</a>
+        <a href="#quick-reference">Quick reference</a>
+      </nav>
+
+      <div class="course-content">
+        <section class="card course-chapter" id="start">
+          <p class="eyebrow">Before lesson one</p>
+          <h2>What does “full stack” mean?</h2>
+          <p>A web application has several connected parts. The <b>frontend</b> is what a person sees and uses in the browser. The <b>backend</b> runs on a server and applies application rules. A <b>database</b> stores information so it remains available after a request finishes. Full-stack work connects these parts into one useful experience.</p>
+          <div class="course-grid">
+            <div class="course-note"><h4>Frontend</h4><p>HTML gives content structure, CSS controls presentation, and JavaScript adds behavior in the browser.</p></div>
+            <div class="course-note cyan"><h4>Backend</h4><p>Python receives requests, checks permissions and input, performs business logic, and returns a response.</p></div>
+            <div class="course-note pink"><h4>Database</h4><p>SQL tables store durable, structured records. The backend decides what can be read or changed.</p></div>
+            <div class="course-note"><h4>Operations</h4><p>Version control, tests, configuration and deployment make the app shareable and maintainable.</p></div>
+          </div>
+          <div class="course-callout"><b>Learn in small vertical slices.</b> Make one form submit one valid record and display the result. This teaches how layers connect faster than building a large frontend and backend separately.</div>
+          <div class="course-world"><b>Running example · Study Planner</b><p>A learner enters a task title and due date. The browser checks that the title is present, Python validates the request, SQLite stores the task, and the page displays the saved task. Each chapter builds a part of this flow.</p></div>
+        </section>
+
+        <section class="card course-chapter" id="chapter-1">
+          <p class="eyebrow">Foundation · Chapter 01</p>
+          <h2>How the web works</h2>
+          <div class="course-topiclist"><span>Topics in this lesson</span><b>Client · server · DNS · URL · request · response · status codes · HTML · JSON</b></div>
+          <p>A browser is a client: it sends a request to a server. The server processes it and sends a response. A URL identifies a resource; DNS helps find the server for a domain name. HTTPS encrypts traffic between the browser and server.</p>
+          <div class="course-flow" aria-label="Web request response cycle">
+            <div class="course-step">User action<small>Open a page or submit</small></div><span class="course-arrow" aria-hidden="true">→</span>
+            <div class="course-step">Browser request<small>URL, method, headers, body</small></div><span class="course-arrow" aria-hidden="true">→</span>
+            <div class="course-step">Server work<small>Route, logic, data</small></div><span class="course-arrow" aria-hidden="true">→</span>
+            <div class="course-step">HTTP response<small>Status, headers, content</small></div>
+          </div>
+          <div class="course-table-wrap"><table class="course-table"><thead><tr><th>Method</th><th>Common purpose</th><th>Example</th></tr></thead><tbody>
+            <tr><td><code>GET</code></td><td>Read a resource</td><td>Show the learner's task list.</td></tr>
+            <tr><td><code>POST</code></td><td>Create or submit data</td><td>Add a new study task.</td></tr>
+            <tr><td><code>PATCH</code></td><td>Partially update a resource</td><td>Mark one task complete.</td></tr>
+            <tr><td><code>DELETE</code></td><td>Remove a resource</td><td>Delete a task the user owns.</td></tr>
+          </tbody></table></div>
+          <p>Status codes communicate the outcome: <code>200</code> means a successful request, <code>201</code> a resource was created, <code>400</code> the request is invalid, <code>401</code> authentication is needed, <code>403</code> access is refused, <code>404</code> the resource was not found, and <code>500</code> indicates an unexpected server problem.</p>
+          <div class="course-note"><h4>HTML or JSON?</h4><p>A server-rendered page can return HTML that the browser displays. An API often returns JSON so a browser app or mobile app can use the data and render its own interface.</p></div>
+          <div class="course-world"><b>Real-world example · Opening a task page</b><p>The browser requests <code>GET /tasks</code>. The application checks who is signed in, loads only that person's tasks, and returns an HTML page or JSON list. The request should not be able to read another user's private tasks.</p></div>
+          <div class="course-check"><b>Try it:</b> For a “mark task complete” button, identify the client, request method, URL, server action, database change and response.</div>
+        </section>
+
+        <section class="card course-chapter" id="chapter-2">
+          <p class="eyebrow">Frontend · Chapter 02</p>
+          <h2>HTML structure and accessible forms</h2>
+          <div class="course-topiclist"><span>Topics in this lesson</span><b>Semantic elements · headings · links · labels · inputs · validation · accessibility</b></div>
+          <p>HTML describes the meaning and structure of content. Prefer elements that communicate their purpose: <code>&lt;main&gt;</code> for primary content, <code>&lt;nav&gt;</code> for navigation, <code>&lt;article&gt;</code> for a self-contained item and <code>&lt;button&gt;</code> for an action.</p>
+          <pre><code>&lt;main&gt;
+  &lt;h1&gt;Study Planner&lt;/h1&gt;
+  &lt;form action="/tasks" method="post"&gt;
+    &lt;label for="title"&gt;Task title&lt;/label&gt;
+    &lt;input id="title" name="title" required maxlength="120"&gt;
+    &lt;button type="submit"&gt;Add task&lt;/button&gt;
+  &lt;/form&gt;
+&lt;/main&gt;</code></pre>
+          <p>A label gives a form control an accessible name and makes it easier to select. Use a logical heading order, descriptive link text, visible focus, and helpful validation messages. Browser-side validation improves usability, but the server must validate again because requests can be sent without using your page.</p>
+          <div class="course-grid">
+            <div class="course-note"><h4>Use the right element</h4><p>Use an anchor to navigate to a URL, a button to perform an action, and a label associated with each input.</p></div>
+            <div class="course-note cyan"><h4>Support everyone</h4><p>Ensure keyboard access, readable contrast, meaningful focus order and text alternatives where images convey information.</p></div>
+          </div>
+          <div class="course-world"><b>Real-world example · Accessible task form</b><p>A learner using a keyboard can tab to the title field, hear its label with assistive technology, enter a task and submit it. If validation fails, a clear message explains what to fix.</p></div>
+          <div class="course-check"><b>Try it:</b> Write the HTML for a task title and due-date form. Add labels, required fields and a submit button; explain which checks still belong on the server.</div>
+        </section>
+
+        <section class="card course-chapter" id="chapter-3">
+          <p class="eyebrow">Frontend · Chapter 03</p>
+          <h2>CSS, layouts and responsive design</h2>
+          <div class="course-topiclist"><span>Topics in this lesson</span><b>Selectors · cascade · box model · Flexbox · Grid · responsive layout · design tokens</b></div>
+          <p>CSS controls how HTML is displayed. A declaration has a property and value. The cascade decides which matching rule wins; specificity and source order matter. The box model describes content, padding, border and margin.</p>
+          <pre><code>:root {
+  --space: 1rem;
+  --surface: #17142a;
+  --accent: #22e4ff;
+}
+
+.task-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: var(--space);
+}
+
+@media (max-width: 40rem) {
+  .page-header { flex-direction: column; }
+}</code></pre>
+          <p>Flexbox is useful for arranging items along one axis; Grid is useful for rows and columns together. A responsive layout adapts to available space. Start with readable mobile styles, then add breakpoints when the content needs them rather than targeting specific devices.</p>
+          <div class="course-flow" aria-label="CSS layout choices">
+            <div class="course-step">Content<small>Meaningful HTML first</small></div><span class="course-arrow" aria-hidden="true">→</span>
+            <div class="course-step">Layout<small>Flexbox or Grid</small></div><span class="course-arrow" aria-hidden="true">→</span>
+            <div class="course-step">Adapt<small>Fluid sizes and breakpoints</small></div><span class="course-arrow" aria-hidden="true">→</span>
+            <div class="course-step">Check<small>Keyboard and screen sizes</small></div>
+          </div>
+          <div class="course-world"><b>Real-world example · Task cards</b><p>A Grid can show task cards in three columns on a wide screen and one column on a narrow phone. Long titles should wrap, buttons should remain reachable, and completion state should not rely on color alone.</p></div>
+          <div class="course-check"><b>Try it:</b> Style three task cards using Grid, add spacing with a CSS variable, and check that the layout remains usable at a narrow viewport.</div>
+        </section>
+
+        <section class="card course-chapter" id="chapter-4">
+          <p class="eyebrow">Frontend · Chapter 04</p>
+          <h2>JavaScript and browser interactions</h2>
+          <div class="course-topiclist"><span>Topics in this lesson</span><b>DOM · events · forms · fetch · promises · async/await · loading and error states</b></div>
+          <p>JavaScript can respond to user events, update the Document Object Model (DOM) and call an API. Keep behavior focused, provide feedback while requests are in progress and handle errors visibly.</p>
+          <pre><code>const form = document.querySelector("#task-form");
+const message = document.querySelector("#message");
+
+form.addEventListener("submit", async (event) =&gt; {
+  event.preventDefault();
+  message.textContent = "Saving...";
+
+  try {
+    const response = await fetch("/api/tasks", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ title: form.title.value })
+    });
+    if (!response.ok) throw new Error("Could not save task");
+    const task = await response.json();
+    message.textContent = `Saved: ${task.title}`;
+  } catch (error) {
+    message.textContent = error.message;
+  }
+});</code></pre>
+          <p><code>fetch()</code> returns a Promise. <code>await</code> pauses within an <code>async</code> function until the response is available. An HTTP error such as <code>404</code> does not automatically reject the Promise, so check <code>response.ok</code>.</p>
+          <div class="course-callout warn"><b>Render user content safely:</b> avoid inserting untrusted input with <code>innerHTML</code>. Prefer <code>textContent</code> or create text nodes so user-provided strings are displayed as text, not interpreted as markup.</div>
+          <div class="course-world"><b>Real-world example · Save without a page reload</b><p>When a task is added, JavaScript sends JSON to the API, shows a saving state and displays the saved task or a useful error. The server remains the source of truth; the page should not claim success before it receives a successful response.</p></div>
+          <div class="course-check"><b>Try it:</b> Add a submit handler that prevents an empty title, shows “Saving,” checks the API response, and displays a useful error if the server is unavailable.</div>
+        </section>
+
+        <section class="card course-chapter" id="chapter-5">
+          <p class="eyebrow">Connect the layers · Chapter 05</p>
+          <h2>HTTP, REST and API design</h2>
+          <div class="course-topiclist"><span>Topics in this lesson</span><b>Resources · routes · methods · JSON · status codes · validation · pagination · CORS</b></div>
+          <p>An API is a contract between programs. Design routes around resources and make request and response shapes consistent. A task API might use <code>/api/tasks</code> for a collection and <code>/api/tasks/{task_id}</code> for one task.</p>
+          <div class="course-table-wrap"><table class="course-table"><thead><tr><th>Request</th><th>Meaning</th><th>Typical success</th></tr></thead><tbody>
+            <tr><td><code>GET /api/tasks</code></td><td>List tasks</td><td><code>200 OK</code> with a JSON array.</td></tr>
+            <tr><td><code>POST /api/tasks</code></td><td>Create task</td><td><code>201 Created</code> with the saved task.</td></tr>
+            <tr><td><code>PATCH /api/tasks/42</code></td><td>Update task 42</td><td><code>200 OK</code> with updated state.</td></tr>
+            <tr><td><code>DELETE /api/tasks/42</code></td><td>Delete task 42</td><td><code>204 No Content</code>.</td></tr>
+          </tbody></table></div>
+          <h3>Describe and validate the contract</h3>
+          <pre><code>{
+  "id": 42,
+  "title": "Review SQL notes",
+  "completed": false
+}</code></pre>
+          <p>Document required fields, limits, formats, error responses and ownership rules. Validate at the server boundary, return errors that help a developer fix the request without exposing secrets or internal stack traces. For large collections, use pagination instead of returning every record.</p>
+          <div class="course-note"><h4>Cross-origin requests</h4><p>Browsers restrict some requests between different origins. Configure Cross-Origin Resource Sharing (CORS) only for the frontend origins and methods that should be allowed; do not treat CORS as authentication.</p></div>
+          <div class="course-world"><b>Real-world example · Updating completion</b><p>The browser sends <code>PATCH /api/tasks/42</code> with <code>{"completed": true}</code>. The server checks the JSON, verifies the signed-in user owns task 42, saves the change and returns the updated task.</p></div>
+          <div class="course-check"><b>Try it:</b> Define the method, URL, request JSON, success status and one error response for creating a task with a missing title.</div>
+        </section>
+
+        <section class="card course-chapter" id="chapter-6">
+          <p class="eyebrow">Backend · Chapter 06</p>
+          <h2>Build a Python backend with FastAPI</h2>
+          <div class="course-topiclist"><span>Topics in this lesson</span><b>Routes · Pydantic models · path and query parameters · dependency injection · errors · settings</b></div>
+          <p>FastAPI maps HTTP requests to Python functions. Type annotations and Pydantic models help describe and validate input. Keep route handlers small: validate the request, call focused application logic and return a clear response.</p>
+          <pre><code>from fastapi import FastAPI, HTTPException
+from pydantic import BaseModel, Field
+
+app = FastAPI()
+
+class TaskInput(BaseModel):
+    title: str = Field(min_length=1, max_length=120)
+
+@app.post("/api/tasks", status_code=201)
+def create_task(payload: TaskInput):
+    title = payload.title.strip()
+    if not title:
+        raise HTTPException(status_code=422, detail="Title is required")
+    return {"id": 1, "title": title, "completed": False}</code></pre>
+          <p>This in-memory example demonstrates request validation and response shape; it does not persist data and must not be used as a real database implementation. Later, replace the placeholder with a database-backed service.</p>
+          <div class="course-flow" aria-label="Backend route responsibilities">
+            <div class="course-step">Receive<small>Parse request</small></div><span class="course-arrow" aria-hidden="true">→</span>
+            <div class="course-step">Validate<small>Types and business rules</small></div><span class="course-arrow" aria-hidden="true">→</span>
+            <div class="course-step">Authorize<small>Who may do this?</small></div><span class="course-arrow" aria-hidden="true">→</span>
+            <div class="course-step">Respond<small>Data or useful error</small></div>
+          </div>
+          <div class="course-grid">
+            <div class="course-note"><h4>Separate concerns</h4><p>Keep HTTP parsing in routes, business rules in service functions and database access in a repository or focused data layer.</p></div>
+            <div class="course-note cyan"><h4>Configuration</h4><p>Load environment-specific settings from environment variables. Keep credentials and secret keys out of source control.</p></div>
+          </div>
+          <div class="course-world"><b>Real-world example · Task creation</b><p>A route accepts a title, trims surrounding whitespace, confirms it is not empty, checks the user session, saves the task through a data layer and returns a created response.</p></div>
+          <div class="course-check"><b>Try it:</b> Add a GET route that accepts a search query and returns a list. Decide what an empty query should do and how results should be limited.</div>
+        </section>
+
+        <section class="card course-chapter" id="chapter-7">
+          <p class="eyebrow">Persistence · Chapter 07</p>
+          <h2>SQL databases and data modeling</h2>
+          <div class="course-topiclist"><span>Topics in this lesson</span><b>Tables · primary keys · foreign keys · constraints · CRUD · transactions · parameterized SQL</b></div>
+          <p>A relational database stores related records in tables. Give each task a stable primary key. Use constraints to protect valid data and a foreign key to connect a task to its owner. Choose types and rules that match the domain.</p>
+          <pre><code>CREATE TABLE tasks (
+    id INTEGER PRIMARY KEY,
+    owner_id INTEGER NOT NULL,
+    title TEXT NOT NULL CHECK (length(trim(title)) &gt; 0),
+    completed INTEGER NOT NULL DEFAULT 0,
+    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (owner_id) REFERENCES users(id)
+);</code></pre>
+          <p>CRUD stands for Create, Read, Update and Delete. Use transactions when several database changes must succeed or fail together. Parameterize values rather than building SQL by concatenating user input.</p>
+          <pre><code># Python sqlite3: values are bound separately from SQL text
+connection.execute(
+    "INSERT INTO tasks (owner_id, title) VALUES (?, ?)",
+    (owner_id, title),
+)</code></pre>
+          <div class="course-flow" aria-label="Database request lifecycle">
+            <div class="course-step">Application<small>Validate and authorize</small></div><span class="course-arrow" aria-hidden="true">→</span>
+            <div class="course-step">Parameterized query<small>Bind values safely</small></div><span class="course-arrow" aria-hidden="true">→</span>
+            <div class="course-step">Database<small>Constraints and transaction</small></div><span class="course-arrow" aria-hidden="true">→</span>
+            <div class="course-step">Result<small>Map to response</small></div>
+          </div>
+          <div class="course-callout warn"><b>Never trust a record ID alone.</b> A request for task 42 must query for both the task ID and the current user's ID. Otherwise, changing the ID may expose or modify another user's record.</div>
+          <div class="course-world"><b>Real-world example · A learner's private tasks</b><p>Store an owner ID for every task. When listing tasks, filter by the signed-in owner. When completing a task, update only the row matching both its ID and owner ID.</p></div>
+          <div class="course-check"><b>Try it:</b> Write a SELECT query that lists only the current user's unfinished tasks, ordered by due date. Add a parameter placeholder for the owner ID.</div>
+        </section>
+
+        <section class="card course-chapter" id="chapter-8">
+          <p class="eyebrow">Trust and safety · Chapter 08</p>
+          <h2>Authentication, authorization and security basics</h2>
+          <div class="course-topiclist"><span>Topics in this lesson</span><b>Identity · permissions · password hashing · sessions · CSRF · XSS · secrets · least privilege</b></div>
+          <p><b>Authentication</b> answers “Who are you?” <b>Authorization</b> answers “What are you allowed to do?” A user may be signed in but still not have permission to edit another person's task. Enforce access checks on the server for every protected action.</p>
+          <div class="course-table-wrap"><table class="course-table"><thead><tr><th>Risk</th><th>Safer habit</th></tr></thead><tbody>
+            <tr><td>Plain-text passwords</td><td>Use a trusted password-hashing library; never store or log raw passwords.</td></tr>
+            <tr><td>Unauthorized record access</td><td>Check both the resource and the authenticated owner on each request.</td></tr>
+            <tr><td>SQL injection</td><td>Use parameterized queries and validate input according to the domain.</td></tr>
+            <tr><td>Script injection (XSS)</td><td>Escape output and render user text as text, not trusted HTML.</td></tr>
+            <tr><td>Leaked credentials</td><td>Use environment-based secrets, restrict access and rotate exposed keys.</td></tr>
+          </tbody></table></div>
+          <p>Cookie-based sessions should use secure settings appropriate to the deployment, including HTTPS, HttpOnly and SameSite where suitable. State-changing forms may need CSRF protection. Limit login attempts, avoid revealing whether a particular email is registered, and collect only personal data the app actually needs.</p>
+          <div class="course-flow" aria-label="Authorization check">
+            <div class="course-step">Request<small>Protected operation</small></div><span class="course-arrow" aria-hidden="true">→</span>
+            <div class="course-step">Identify<small>Verify session or token</small></div><span class="course-arrow" aria-hidden="true">→</span>
+            <div class="course-step">Authorize<small>Check owner and role</small></div><span class="course-arrow" aria-hidden="true">→</span>
+            <div class="course-step">Allow or deny<small>Log safely</small></div>
+          </div>
+          <div class="course-callout"><b>Security is part of every layer.</b> Hiding a button in the browser is not access control. The backend must enforce permissions even when someone calls the API directly.</div>
+          <div class="course-world"><b>Real-world example · Private study plan</b><p>A signed-in learner requests to delete a task. The server verifies the session, checks that the task belongs to that learner, deletes it and returns a response without exposing another user's data.</p></div>
+          <div class="course-check"><b>Try it:</b> List the checks that must happen before updating a task. Include authentication, ownership, input validation and safe error handling.</div>
+        </section>
+
+        <section class="card course-chapter" id="chapter-9">
+          <p class="eyebrow">Quality · Chapter 09</p>
+          <h2>Testing, debugging and version control</h2>
+          <div class="course-topiclist"><span>Topics in this lesson</span><b>Unit tests · API tests · browser tests · fixtures · logs · Git · pull requests</b></div>
+          <p>Tests protect behavior and help you change code with confidence. A unit test checks a small function; an integration test checks collaborating parts such as a route and database; an end-to-end test checks a user journey through the browser.</p>
+          <pre><code>def normalize_title(title: str) -&gt; str:
+    return title.strip()
+
+def test_normalize_title_removes_outer_spaces():
+    assert normalize_title("  Read Python  ") == "Read Python"
+
+def test_normalize_title_keeps_internal_spaces():
+    assert normalize_title("Read Python notes") == "Read Python notes"</code></pre>
+          <div class="course-flow" aria-label="Testing pyramid">
+            <div class="course-step">Unit<small>Fast, focused rules</small></div><span class="course-arrow" aria-hidden="true">→</span>
+            <div class="course-step">Integration<small>Routes, services, database</small></div><span class="course-arrow" aria-hidden="true">→</span>
+            <div class="course-step">End to end<small>Critical user journeys</small></div>
+          </div>
+          <p>Test normal cases, empty and boundary values, invalid input, unauthorized access and expected failures. Use a separate test database and predictable fixtures. Never run destructive tests against real user data.</p>
+          <div class="course-grid">
+            <div class="course-note"><h4>Debug systematically</h4><p>Reproduce the issue, read the traceback, inspect the smallest relevant state, form a hypothesis, change one thing and rerun the failing test.</p></div>
+            <div class="course-note cyan"><h4>Use Git in small steps</h4><p>Make focused commits with clear messages. Review changes before sharing and never commit passwords, tokens or local environment files.</p></div>
+          </div>
+          <div class="course-world"><b>Real-world example · A task that saves but disappears</b><p>Reproduce the issue, check the API response, inspect the database query and verify the list endpoint filters correctly. Add a regression test that fails before the fix and passes after it.</p></div>
+          <div class="course-check"><b>Try it:</b> Write three tests for task creation: valid title, blank title, and a title at the maximum allowed length. Add an authorization test for another user's task.</div>
+        </section>
+
+        <section class="card course-chapter" id="chapter-10">
+          <p class="eyebrow">Ship a project · Chapter 10</p>
+          <h2>Deployment and capstone: Study Planner</h2>
+          <div class="course-topiclist"><span>Project goal</span><b>Build a small, tested web app that lets a user manage private study tasks.</b></div>
+          <h3>Capstone features</h3>
+          <ol>
+            <li>Create an accessible page to list and add study tasks.</li>
+            <li>Build Python API routes to create, read, complete and delete tasks.</li>
+            <li>Store records in SQLite locally; model ownership and validation rules.</li>
+            <li>Show loading, empty, success and error states in the browser.</li>
+            <li>Test business rules, API behavior and the key user journey.</li>
+            <li>Document setup, configuration, limitations and deployment steps.</li>
+          </ol>
+          <div class="course-flow" aria-label="Study Planner architecture">
+            <div class="course-step">Browser UI<small>HTML · CSS · JS</small></div><span class="course-arrow" aria-hidden="true">→</span>
+            <div class="course-step">FastAPI<small>Routes · validation</small></div><span class="course-arrow" aria-hidden="true">→</span>
+            <div class="course-step">Service layer<small>Planner rules</small></div><span class="course-arrow" aria-hidden="true">→</span>
+            <div class="course-step">SQLite<small>Persistent tasks</small></div>
+          </div>
+          <h3>Before deploying</h3>
+          <div class="course-grid">
+            <div class="course-note"><h4>Configuration and secrets</h4><p>Set production settings through the hosting platform. Use a unique secret, HTTPS and a supported production database. Never commit credentials.</p></div>
+            <div class="course-note cyan"><h4>Reliability</h4><p>Run tests, confirm database backups and migrations, configure useful logs, and know how to roll back a bad release.</p></div>
+          </div>
+          <p>A local development server is not a production hosting setup. Choose a hosting provider, follow its current Python deployment guide and confirm its filesystem, database and environment-variable behavior before launch.</p>
+          <div class="course-callout warn"><b>Production checklist:</b> debug mode off, HTTPS enabled, secrets configured outside source control, database access restricted, migrations applied, backups planned, errors logged without sensitive data, and a health check verified.</div>
+          <div class="course-world"><b>Real-world example · Releasing a class planner</b><p>Deploy a tested version to a staging environment, create a test account, verify task ownership and the main flows, then release. Monitor errors and keep a rollback option ready.</p></div>
+          <div class="course-check"><b>Portfolio deliverable:</b> Include a clear README, architecture diagram, setup instructions, screenshots, tests and a short explanation of one design decision and one limitation.</div>
+        </section>
+
+        <section class="card course-chapter" id="quick-reference">
+          <p class="eyebrow">Review notes</p>
+          <h2>Full-stack checklist</h2>
+          <div class="course-grid">
+            <div class="course-note"><h4>Browser</h4><p>Semantic HTML, accessible labels, responsive CSS, keyboard support, safe text rendering and useful loading/error states.</p></div>
+            <div class="course-note cyan"><h4>API and backend</h4><p>Clear resource routes, validated input, meaningful status codes, authorization checks and explicit error responses.</p></div>
+            <div class="course-note pink"><h4>Data</h4><p>Defined keys and constraints, parameterized SQL, transactions where needed, ownership filters and tested migrations.</p></div>
+            <div class="course-note"><h4>Delivery</h4><p>Reproducible setup, focused tests, secure configuration, documented deployment and a rollback plan.</p></div>
+          </div>
+          <div class="course-flow" aria-label="Final full-stack review">
+            <div class="course-step">Usable<small>Clear and accessible</small></div><span class="course-arrow" aria-hidden="true">→</span>
+            <div class="course-step">Correct<small>Rules and data checked</small></div><span class="course-arrow" aria-hidden="true">→</span>
+            <div class="course-step">Protected<small>Access enforced server-side</small></div><span class="course-arrow" aria-hidden="true">→</span>
+            <div class="course-step">Maintainable<small>Tested and documented</small></div>
+          </div>
+          <p>Build one small feature at a time. Trace a request from the user action all the way to the database and back; that habit is the foundation of full-stack problem solving.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer>© {{ year }} {{ p.name }} · Built with Python &amp; FastAPI</footer>
+</body>
+</html>

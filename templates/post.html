@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{% include "_head.html" %}
+  <title>{{ post.title }} — {{ p.name }}</title>
+  <meta name="description" content="{{ post.excerpt }}">
+</head>
+<body>
+{% include "_nav.html" %}
+  <main class="blog-wrap article">
+    <a href="/blog" class="back">← All articles</a>
+    <div class="post-emoji big">{{ post.emoji }}</div>
+    <h1 class="title">{{ post.title }}</h1>
+    <p class="post-meta">By {{ p.name }} · {{ post.date }} · {{ post.read }} min read</p>
+    <div class="chips">{% for t in post.tags %}<span>{{ t }}</span>{% endfor %}</div>
+    <article class="prose">{{ post.body | safe }}</article>
+    <h3 class="more-h">Keep reading</h3>
+    <div class="post-grid three">
+      {% for o in others %}
+      <a class="post-card card" href="/blog/{{ o.slug }}">
+        <div class="post-emoji">{{ o.emoji }}</div><h4>{{ o.title }}</h4>
+        <span class="read-more">Read article →</span>
+      </a>{% endfor %}
+    </div>
+  </main>
+  <footer>© {{ year }} {{ p.name }} · Built with Python &amp; FastAPI</footer>
+  <script src="/static/blog.js?v=responsive-layout"></script>
+</body>
+</html>

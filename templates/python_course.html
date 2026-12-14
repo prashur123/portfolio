@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{% include "_head.html" %}
+  <title>Python Zero to Pro — {{ p.name }}</title>
+  <meta name="description" content="A practical, step-by-step Python course with examples, diagrams, exercises and projects.">
+</head>
+<body>
+{% include "_nav.html" %}
+  <main class="blog-wrap course-page">
+    <a href="/#study-material" class="back">← Study Material</a>
+    <header class="course-hero">
+      <p class="eyebrow">Python course · Complete beginner to advanced</p>
+      <h1 class="title">Python Zero to <span class="grad">Pro</span></h1>
+      <p class="blog-sub">A structured, text-based course for learners at every stage. Start with the basics, follow each topic in order, and use plain-language explanations, real-world examples, diagrams and practice to build confidence.</p>
+      <div class="course-kicker">
+        <span>Beginner → advanced</span><span>Topic-by-topic lessons</span><span>Real-world examples</span><span>Read online</span>
+      </div>
+    </header>
+
+    <section class="course-roadmap" aria-labelledby="course-roadmap-title">
+      <p class="eyebrow">Your course structure</p>
+      <h2 id="course-roadmap-title">A clear path from first steps to real projects</h2>
+      <p class="course-roadmap-intro">You do not need programming experience. Move forward one level at a time; each level uses ideas from the one before it.</p>
+      <div class="course-levels">
+        <article class="course-level level-beginner">
+          <span class="course-level-number">01</span><h3>Beginner</h3>
+          <p>Write instructions, work with values, and make simple decisions.</p>
+          <small>Syntax · variables · types · input/output · operators · if · loops</small>
+        </article>
+        <article class="course-level level-core">
+          <span class="course-level-number">02</span><h3>Core Python</h3>
+          <p>Organize information and turn repeated work into reusable code.</p>
+          <small>Strings · collections · functions · modules · files · exceptions</small>
+        </article>
+        <article class="course-level level-advanced">
+          <span class="course-level-number">03</span><h3>Intermediate &amp; advanced</h3>
+          <p>Understand how Python works and choose stronger design patterns.</p>
+          <small>OOP · iterators · generators · decorators · typing · testing</small>
+        </article>
+        <article class="course-level level-project">
+          <span class="course-level-number">04</span><h3>Project-ready</h3>
+          <p>Connect an API, database, tests and documentation into an application.</p>
+          <small>HTTP · FastAPI · SQLite · packaging · reliability · capstone</small>
+        </article>
+      </div>
+      <div class="course-flow course-learning-flow" aria-label="How each topic is taught">
+        <div class="course-step">Understand<small>Simple explanation</small></div><span class="course-arrow" aria-hidden="true">→</span>
+        <div class="course-step">See it<small>Worked example</small></div><span class="course-arrow" aria-hidden="true">→</span>
+        <div class="course-step">Use it<small>Real-world connection</small></div><span class="course-arrow" aria-hidden="true">→</span>
+        <div class="course-step">Try it<small>Practice task</small></div><span class="course-arrow" aria-hidden="true">→</span>
+        <div class="course-step">Review<small>Checkpoint</small></div>
+      </div>
+    </section>
+
+    <div class="course-layout">
+      <nav class="course-toc" aria-label="Course chapters">
+        <strong>LEARNING PATH</strong>
+        <a href="#start">Getting started</a>
+        <a href="#chapter-1">01 · Beginner: foundations</a>
+        <a href="#chapter-2">02 · Beginner: logic and loops</a>
+        <a href="#chapter-3">03 · Core: data structures</a>
+        <a href="#chapter-4">04 · Core: functions and modules</a>
+        <a href="#chapter-5">05 · Core: files and errors</a>
+        <a href="#chapter-6">06 · Advanced Python tools</a>
+        <a href="#chapter-7">07 · Object-oriented design</a>
+        <a href="#chapter-8">08 · Tests, APIs and databases</a>
+        <a href="#chapter-9">09 · Production-ready projects</a>
+        <a href="#practice">Projects and practice</a>
+        <a href="#quick-reference">Quick reference</a>
+      </nav>
+
+      <div class="course-content">
+        <section class="card course-chapter" id="start">
+          <p class="eyebrow">Before lesson one</p>
+          <h2>How to learn Python effectively</h2>
+          <p>Python is a programming language: a way to give a computer clear instructions. It is used to automate everyday work, build websites, analyze data and create AI applications. This course explains new words before using them and starts with examples you can run safely.</p>
+          <div class="course-note"><h4>How to use a lesson</h4><p>Read the idea first. Predict what the example will do, run it, change one value, then complete the small practice task. If something is confusing, repeat the example with simpler values.</p></div>
+          <div class="course-flow" aria-label="A good learning cycle">
+            <div class="course-step">Read one idea<small>Keep each session focused</small></div><span class="course-arrow" aria-hidden="true">→</span>
+            <div class="course-step">Run the code<small>Observe the actual output</small></div><span class="course-arrow" aria-hidden="true">→</span>
+            <div class="course-step">Change something<small>Try another input</small></div><span class="course-arrow" aria-hidden="true">→</span>
+            <div class="course-step">Build a feature<small>Use the idea yourself</small></div>
+          </div>
+          <div class="course-grid">
+            <div class="course-note"><h4>Install and check</h4><p>Install Python 3 and an editor. In a terminal, run <code>python --version</code>; on Windows, <code>py --version</code> may be available.</p></div>
+            <div class="course-note cyan"><h4>Run a file</h4><p>Save code in <code>hello.py</code> and run <code>python hello.py</code>. Start with a small experiment and read each error message carefully.</p></div>
+          </div>
+          <div class="course-callout"><b>No special background is needed.</b> Basic computer use and curiosity are enough. Keep your own notes, take breaks, and focus on understanding rather than memorizing.</div>
+        </section>
+
+        <section class="card course-chapter" id="chapter-1">
+          <p class="eyebrow">Level 1 · Beginner · Chapter 01</p>
+          <h2>Python foundations</h2>
+          <div class="course-topiclist"><span>Topics in this lesson</span><b>Syntax · comments · names · variables · numbers · text · booleans · input/output · conversion</b></div>
+          <p>A program is a set of instructions. Python executes statements from top to bottom unless control flow directs it elsewhere.</p>
+          <h3>Values, variables and basic types</h3>
+          <pre><code>name = "Asha"       # str: text
+age = 24            # int: whole number
+height = 1.68       # float: decimal number
+is_learning = True  # bool: True or False
+result = None       # None: no value yet
+
+print(name, age)
+print(type(height))</code></pre>
+          <p>Assignment binds a name to a value. Names are case-sensitive; use descriptive <code>snake_case</code> names for variables and functions. Python uses indentation to group code, conventionally four spaces.</p>
+          <h3>Input, conversion and output</h3>
+          <pre><code>raw_age = input("Your age: ")  # input always returns text
+age = int(raw_age)             # convert before arithmetic
+print(f"Next year you will be {age + 1}.")</code></pre>
+          <div class="course-callout warn"><b>Remember:</b> text and numbers are different types. Convert input with <code>int()</code> or <code>float()</code> before doing numeric calculations, and handle invalid input where it can occur.</div>
+          <h3>Strings</h3>
+          <p>Strings are immutable text values. Common tools include <code>.strip()</code> to remove surrounding whitespace, <code>.lower()</code> to normalize case, <code>.split()</code> to separate words and <code>.replace(old, new)</code> to create modified text. These methods return new strings.</p>
+          <pre><code>full_name = "  ada lovelace  "
+clean_name = full_name.strip().title()
+print(f"Welcome, {clean_name}!")</code></pre>
+          <div class="course-note"><h4>Input → process → output</h4><p>Most beginner programs follow the same shape: collect values, process them with expressions, and show or return a result.</p></div>
+          <div class="course-world"><b>Real-world example · A sign-up form</b><p>Read a student's name and age, remove extra spaces, convert the age to a number, then display a friendly confirmation. This uses input, strings, types, conversion and formatted output together.</p></div>
+          <div class="course-check"><b>Try it:</b> build a simple profile card that asks for a name, favorite subject and study hours, then prints a neat summary.</div>
+        </section>
+
+        <section class="card course-chapter" id="chapter-2">
+          <p class="eyebrow">Level 1 · Beginner · Chapter 02</p>
+          <h2>Operators, decisions and loops</h2>
+          <div class="course-topiclist"><span>Topics in this lesson</span><b>Arithmetic · comparisons · logic · membership · precedence · if/elif/else · for/while · range · break/continue</b></div>
+          <h3>Operators</h3>
+          <div class="course-table-wrap"><table class="course-table"><thead><tr><th>Kind</th><th>Operators</th><th>Example</th></tr></thead><tbody>
+            <tr><td>Arithmetic</td><td><code>+ - * / // % **</code></td><td><code>17 // 5</code> is 3; <code>17 % 5</code> is 2</td></tr>
+            <tr><td>Comparison</td><td><code>== != &lt; &lt;= &gt; &gt;=</code></td><td><code>0 &lt; score &lt;= 100</code></td></tr>
+            <tr><td>Boolean</td><td><code>and or not</code></td><td><code>is_member and total &gt;= 50</code></td></tr>
+            <tr><td>Membership</td><td><code>in</code>, <code>not in</code></td><td><code>"py" in "python"</code></td></tr>
+          </tbody></table></div>
+          <h3>Choose a path with conditions</h3>
+          <pre><code>if score &gt;= 90:
+    grade = "A"
+elif score &gt;= 75:
+    grade = "B"
+else:
+    grade = "Keep practicing"</code></pre>
+          <p>Use <code>if</code> for the first condition, <code>elif</code> for additional alternatives, and <code>else</code> for the remaining case. Empty collections, <code>0</code>, <code>False</code> and <code>None</code> are false-like in conditions.</p>
+          <div class="course-branch-diagram" role="img" aria-label="Decision flow: check whether a score is at least 75; if yes, show pass, otherwise show keep practicing">
+            <div class="course-question">Is the score at least 75?</div>
+            <div class="course-branches">
+              <div class="course-branch-yes"><b>Yes</b><span>Show “Pass”</span></div>
+              <div class="course-branch-no"><b>No</b><span>Show “Keep practicing”</span></div>
+            </div>
+          </div>
+          <div class="course-note"><h4>Equality is not identity</h4><p><code>==</code> asks whether two values are equal. <code>is</code> asks whether two names point to the exact same object. Use <code>is None</code> to check for <code>None</code>; use <code>==</code> for ordinary value comparisons.</p></div>
+          <p>When several cases compare one value, newer Python versions also support <code>match</code>/<code>case</code>. Start with <code>if</code>/<code>elif</code> first; use pattern matching when it makes many distinct cases easier to read.</p>
+          <h3>Repeat work with loops</h3>
+          <div class="course-grid">
+            <div class="course-note"><h4><code>for</code> loop</h4><pre><code>for item in items:
+    print(item)
+
+for index, value in enumerate(items):
+    print(index, value)</code></pre><p>Use it to visit each item in a sequence or other iterable.</p></div>
+            <div class="course-note cyan"><h4><code>while</code> loop</h4><pre><code>attempts = 0
+while attempts &lt; 3:
+    print("Try again")
+    attempts += 1</code></pre><p>Use it when repetition depends on a condition. Update the condition so the loop eventually ends.</p></div>
+          </div>
+          <p><code>break</code> exits a loop, <code>continue</code> skips to the next iteration, and <code>pass</code> is a placeholder that does nothing.</p>
+          <div class="course-flow" aria-label="Loop flow">
+            <div class="course-step">Start loop</div><span class="course-arrow" aria-hidden="true">→</span>
+            <div class="course-step">Check condition</div><span class="course-arrow" aria-hidden="true">→</span>
+            <div class="course-step">Run loop body</div><span class="course-arrow" aria-hidden="true">↺</span>
+            <div class="course-step">Stop when false</div>
+          </div>
+          <p>Use <code>range(5)</code> for the numbers 0 through 4, and <code>range(1, 6)</code> for 1 through 5. A nested loop is a loop inside another loop; use it for grid-like data, but be mindful that it may do more work.</p>
+          <h3>Combine conditions for everyday rules</h3>
+          <pre><code>cart_total = 68
+is_member = True
+
+if cart_total &gt;= 50 and is_member:
+    shipping = 0
+else:
+    shipping = 5
+
+print(f"Shipping: ${shipping}")</code></pre>
+          <div class="course-world"><b>Real-world example · A shop checkout</b><p>A checkout checks whether a basket qualifies for free delivery. A loop can then add each item price, while conditions apply membership discounts and stock rules.</p></div>
+          <div class="course-check"><b>Try it:</b> ask for a test score and print a result for pass, distinction or extra practice. Add input validation after the basic version works.</div>
+        </section>
+
+        <section class="card course-chapter" id="chapter-3">
+          <p class="eyebrow">Level 2 · Core Python · Chapter 03</p>
+          <h2>Data structures</h2>
+          <div class="course-topiclist"><span>Topics in this lesson</span><b>Lists · indexing · slicing · tuples · sets · dictionaries · mutability · copying · comprehensions</b></div>
+          <p>Choose a container based on how you need to use the data: ordered sequence, fixed group, unique membership or key-based lookup.</p>
+          <div class="course-table-wrap"><table class="course-table"><thead><tr><th>Structure</th><th>Mutable?</th><th>Useful for</th></tr></thead><tbody>
+            <tr><td>List <code>[]</code></td><td>Yes</td><td>Ordered items you may add, remove or update</td></tr>
+            <tr><td>Tuple <code>()</code></td><td>No</td><td>Fixed group of related values</td></tr>
+            <tr><td>Set <code>{...}</code></td><td>Yes</td><td>Unique values and membership checks</td></tr>
+            <tr><td>Dictionary <code>{key: value}</code></td><td>Yes</td><td>Looking up values by meaningful keys</td></tr>
+          </tbody></table></div>
+          <h3>Lists and slicing</h3>
+          <pre><code>scores = [82, 91, 77]
+scores.append(88)
+first = scores[0]       # indexes start at zero
+last = scores[-1]
+middle = scores[1:3]    # stop index is not included
+scores.sort()</code></pre>
+          <p>Other common list operations include <code>.extend()</code> to add many items, <code>.remove(value)</code> to remove a matching item and <code>.pop()</code> to remove and return an item.</p>
+          <h3>Tuples, sets and dictionaries</h3>
+          <pre><code>point = (4, 9)
+x, y = point            # unpack values
+
+unique_tags = {"python", "api", "python"}
+
+student = {"name": "Ari", "active": True}
+name = student.get("name", "Unknown")
+for key, value in student.items():
+    print(key, value)</code></pre>
+          <p>Sets remove duplicates and support operations such as union (<code>|</code>) and intersection (<code>&amp;</code>). Use dictionary <code>.get()</code> when a key may not exist.</p>
+          <h3>Comprehensions</h3>
+          <pre><code>squares = [number * number for number in range(1, 6)]
+even_squares = [
+    number * number for number in range(10)
+    if number % 2 == 0
+]</code></pre>
+          <div class="course-callout"><b>Mutability:</b> lists and dictionaries can change in place. If two variables refer to the same mutable object, changes made through either variable are visible through both. Use <code>.copy()</code> when you need a shallow copy.</div>
+          <div class="course-world"><b>Real-world example · A small shop inventory</b><p>Use a dictionary to look up each product, a list to show the products in order, and a set to keep category names unique. Update quantity when an order is placed.</p></div>
+          <div class="course-check"><b>Try it:</b> store three books with their prices, print the most expensive one, and create a set of unique genres.</div>
+        </section>
+
+        <section class="card course-chapter" id="chapter-4">
+          <p class="eyebrow">Level 2 · Core Python · Chapter 04</p>
+          <h2>Functions and modules</h2>
+          <div class="course-topiclist"><span>Topics in this lesson</span><b>def/return · parameters · defaults · keyword arguments · *args/**kwargs · scope · lambda · recursion · imports · packages · environments</b></div>
+          <p>Functions give a task a name, accept inputs and return a result. They make code easier to reuse, test and understand.</p>
+          <pre><code>def calculate_total(prices, tax_rate=0.0):
+    """Return a total including tax."""
+    subtotal = sum(prices)
+    return subtotal * (1 + tax_rate)
+
+total = calculate_total([12.50, 8.00], tax_rate=0.1)</code></pre>
+          <div class="course-grid">
+            <div class="course-note"><h4>Parameters and arguments</h4><p>Parameters are names in the function definition; arguments are values supplied when calling it. Use keyword arguments to make important options explicit.</p></div>
+            <div class="course-note cyan"><h4>Return values</h4><p><code>return</code> sends a result to the caller. A function without a return statement returns <code>None</code>. Returning data is usually easier to test than printing inside a function.</p></div>
+          </div>
+          <h3>Keep scope and defaults predictable</h3>
+          <pre><code>def add_item(item, items=None):
+    if items is None:
+        items = []
+    items.append(item)
+    return items</code></pre>
+          <p>Default argument values are created once when the function is defined. Using <code>None</code> avoids accidentally sharing a mutable list between calls.</p>
+          <h3>Flexible arguments, small functions and recursion</h3>
+          <pre><code>def average(*numbers):
+    if not numbers:
+        return 0
+    return sum(numbers) / len(numbers)
+
+def show_profile(**details):
+    for label, value in details.items():
+        print(f"{label}: {value}")
+
+double = lambda number: number * 2</code></pre>
+          <p><code>*numbers</code> gathers extra positional arguments into a tuple; <code>**details</code> gathers named arguments into a dictionary. A lambda is a short expression function. Use a regular <code>def</code> when logic needs more than one clear expression.</p>
+          <p>Recursion is when a function solves a smaller version of the same problem. It needs a base case that stops the calls; for many beginner tasks, a loop is simpler.</p>
+          <div class="course-flow" aria-label="Function call flow">
+            <div class="course-step">Call function<small>give arguments</small></div><span class="course-arrow" aria-hidden="true">→</span>
+            <div class="course-step">Run its steps</div><span class="course-arrow" aria-hidden="true">→</span>
+            <div class="course-step">Return result</div><span class="course-arrow" aria-hidden="true">→</span>
+            <div class="course-step">Use result</div>
+          </div>
+          <h3>Organize code in modules</h3>
+          <p>A module is a Python file. Keep related functions together, then import them where needed. The main guard runs a block only when the file is executed directly.</p>
+          <pre><code>from helpers import greet
+
+def main():
+    print(greet("Python"))
+
+if __name__ == "__main__":
+    main()</code></pre>
+          <h3>Use a virtual environment per project</h3>
+          <pre><code>python -m venv .venv
+# Windows:
+.venv\\Scripts\\activate
+# macOS or Linux:
+source .venv/bin/activate
+python -m pip install requests</code></pre>
+          <p>A package groups related modules. A virtual environment keeps one project's installed libraries separate from another project's. Use <code>python -m pip</code> so the package manager belongs to the Python you are running.</p>
+          <p>Record the packages a project needs in a requirements file so another learner can install the same tools. Keep function names and module names descriptive; a reader should be able to guess their purpose.</p>
+          <div class="course-world"><b>Real-world example · Reusable invoice calculator</b><p>Put tax and discount calculations in small functions. Import those functions into a command-line tool, website or test file instead of rewriting the rules in each place.</p></div>
+          <div class="course-check"><b>Try it:</b> write a function that converts a temperature, then import it from a second Python file and test three inputs.</div>
+        </section>
+
+        <section class="card course-chapter" id="chapter-5">
+          <p class="eyebrow">Level 2 · Core Python · Chapter 05</p>
+          <h2>Files, data formats and exceptions</h2>
+          <div class="course-topiclist"><span>Topics in this lesson</span><b>Pathlib · read/write · with · encodings · JSON · CSV · try/except/else/finally · custom errors</b></div>
+          <p>Files and external input can be missing or malformed. Use context managers to close files reliably, and handle only the errors you can explain or recover from.</p>
+          <h3>Read and write text</h3>
+          <pre><code>from pathlib import Path
+
+notes = Path("notes.txt")
+notes.write_text("Learn Python\\n", encoding="utf-8")
+text = notes.read_text(encoding="utf-8")
+print(text)</code></pre>
+          <h3>Work with JSON and CSV</h3>
+          <div class="course-grid">
+            <div class="course-note"><h4>JSON</h4><pre><code>import json
+
+data = {"name": "Ada", "skills": ["Python"]}
+with open("profile.json", "w", encoding="utf-8") as file:
+    json.dump(data, file, indent=2)
+
+with open("profile.json", encoding="utf-8") as file:
+    profile = json.load(file)</code></pre></div>
+            <div class="course-note cyan"><h4>CSV</h4><pre><code>import csv
+
+with open("people.csv", newline="", encoding="utf-8") as file:
+    for row in csv.DictReader(file):
+        print(row["name"])</code></pre></div>
+          </div>
+          <h3>Handle expected exceptions</h3>
+          <pre><code>try:
+    quantity = int(input("Quantity: "))
+except ValueError:
+    print("Enter a whole number.")
+else:
+    print("Accepted:", quantity)
+finally:
+    print("Input step complete")</code></pre>
+          <p>Catch specific exceptions such as <code>ValueError</code> or <code>FileNotFoundError</code>. Use <code>else</code> for code that runs after success and <code>finally</code> for cleanup that must always happen.</p>
+          <div class="course-callout warn"><b>Avoid silent failures:</b> a bare <code>except:</code> can hide programming errors. Report a useful message, recover safely, or let an unexpected exception surface.</div>
+          <div class="course-flow" aria-label="External data flow">
+            <div class="course-step">Read data</div><span class="course-arrow" aria-hidden="true">→</span>
+            <div class="course-step">Parse format</div><span class="course-arrow" aria-hidden="true">→</span>
+            <div class="course-step">Validate values</div><span class="course-arrow" aria-hidden="true">→</span>
+            <div class="course-step">Use or report error</div>
+          </div>
+          <h3>Raise a clear error for invalid data</h3>
+          <pre><code>def require_positive(amount):
+    if amount &lt;= 0:
+        raise ValueError("Amount must be greater than zero")
+    return amount</code></pre>
+          <p>Raise an exception when a function cannot safely do its job. A caller can then catch that specific exception and show a useful message.</p>
+          <div class="course-world"><b>Real-world example · Saving an expense report</b><p>Read rows from a CSV file, check that each date and amount is valid, calculate totals, and save a summary as JSON. If the file is missing, explain which filename the user should check.</p></div>
+          <div class="course-check"><b>Try it:</b> save a list of study tasks to JSON, read them back, and show a friendly message if the file is not there yet.</div>
+        </section>
+
+        <section class="card course-chapter" id="chapter-6">
+          <p class="eyebrow">Level 3 · Intermediate to advanced · Chapter 06</p>
+          <h2>Python beyond the basics</h2>
+          <div class="course-topiclist"><span>Topics in this lesson</span><b>Iterables · iterators · generators · decorators · context managers · type hints · dataclasses · comprehensions</b></div>
+          <p>These tools help with large data streams, reusable behavior and clearer interfaces. Learn them after you are comfortable with ordinary functions and collections.</p>
+          <h3>Iterators and generators</h3>
+          <p>An iterable can be looped over. An iterator produces one value at a time; a generator is a convenient way to create one using <code>yield</code>.</p>
+          <pre><code>def countdown(start):
+    while start &gt; 0:
+        yield start
+        start -= 1
+
+for number in countdown(3):
+    print(number)</code></pre>
+          <p>Generators produce values lazily, which can save memory when working with large or ongoing sequences.</p>
+          <h3>Describe data with a dataclass</h3>
+          <pre><code>from dataclasses import dataclass
+
+@dataclass
+class Student:
+    name: str
+    course: str
+
+student = Student("Asha", "Python")
+print(student.name)</code></pre>
+          <p>A dataclass is useful when an object mainly stores related values. The decorator generates common methods such as an initializer and a readable representation.</p>
+          <h3>Decorators</h3>
+          <p>A decorator wraps a function to add behavior, such as logging or timing, without changing the function’s main purpose.</p>
+          <pre><code>from functools import wraps
+
+def announce(function):
+    @wraps(function)
+    def wrapper(*args, **kwargs):
+        print("Starting")
+        return function(*args, **kwargs)
+    return wrapper
+
+@announce
+def work():
+    return "done"</code></pre>
+          <div class="course-grid">
+            <div class="course-note"><h4>Type hints</h4><p><code>def average(values: list[float]) -&gt; float:</code> documents the intended interface and helps editor tools. Python does not enforce hints automatically at runtime.</p></div>
+            <div class="course-note pink"><h4>Dataclasses</h4><p><code>@dataclass</code> can generate common methods for classes whose main job is to hold related data.</p></div>
+          </div>
+          <h3>Context managers</h3>
+          <p>The <code>with</code> statement manages setup and cleanup reliably. Files use this pattern; it is also useful for database connections, locks and temporary resources.</p>
+          <pre><code>from contextlib import contextmanager
+
+@contextmanager
+def managed_step():
+    print("Start")
+    try:
+        yield
+    finally:
+        print("Always clean up")
+
+with managed_step():
+    print("Do the work")</code></pre>
+          <p>Use a custom context manager when a resource must be prepared and then reliably released, even if an error happens.</p>
+          <div class="course-callout"><b>Choose simple tools first:</b> add an advanced abstraction when it makes your code clearer or solves a real performance or design need.</div>
+          <div class="course-world"><b>Real-world example · Processing a large log file</b><p>A generator can read one line at a time instead of loading the entire file into memory. A decorator can record how long a reusable operation takes.</p></div>
+          <div class="course-check"><b>Try it:</b> create a generator that yields only the non-empty lines from a list of text.</div>
+        </section>
+
+        <section class="card course-chapter" id="chapter-7">
+          <p class="eyebrow">Level 3 · Intermediate to advanced · Chapter 07</p>
+          <h2>Object-oriented Python</h2>
+          <div class="course-topiclist"><span>Topics in this lesson</span><b>Classes · objects · attributes · methods · class methods · encapsulation · inheritance · polymorphism · composition · special methods</b></div>
+          <p>Objects combine state and behavior. Use a class when a concept has data and operations that naturally belong together.</p>
+          <pre><code>class BankAccount:
+    def __init__(self, owner, balance=0):
+        self.owner = owner
+        self.balance = balance
+
+    def deposit(self, amount):
+        if amount &lt;= 0:
+            raise ValueError("Amount must be positive")
+        self.balance += amount
+
+account = BankAccount("Mina", 100)
+account.deposit(25)</code></pre>
+          <p>A class describes a kind of object; an instance is one specific object. <code>self</code> refers to the current instance. Attributes hold state and methods define behavior.</p>
+          <div class="course-table-wrap"><table class="course-table"><thead><tr><th>Concept</th><th>Meaning</th><th>Use</th></tr></thead><tbody>
+            <tr><td>Encapsulation</td><td>Keep implementation details behind a clear interface</td><td>Methods protect valid object state</td></tr>
+            <tr><td>Abstraction</td><td>Expose the essential operation</td><td>Hide details callers do not need</td></tr>
+            <tr><td>Inheritance</td><td>Specialize behavior from a parent type</td><td>Use for a real “is-a” relationship</td></tr>
+            <tr><td>Polymorphism</td><td>Different types share an interface</td><td>Call the same method on different objects</td></tr>
+          </tbody></table></div>
+          <h3>Prefer composition for collaboration</h3>
+          <pre><code>class Report:
+    def __init__(self, formatter):
+        self.formatter = formatter
+
+    def export(self, data):
+        return self.formatter.format(data)</code></pre>
+          <p>Composition means an object uses another object to do part of its work. It is often more flexible than deep inheritance hierarchies.</p>
+          <p>Special methods such as <code>__str__</code>, <code>__repr__</code> and <code>__len__</code> let custom objects work naturally with built-in operations.</p>
+          <h3>Choose the relationship that matches the real world</h3>
+          <div class="course-grid">
+            <div class="course-note"><h4>Inheritance: “is a”</h4><p>A <code>Teacher</code> is a kind of <code>Person</code>. Share behavior only when the child truly fits the parent contract.</p></div>
+            <div class="course-note cyan"><h4>Composition: “has a”</h4><p>An <code>Order</code> has a list of <code>LineItem</code> objects. Let each object handle its own focused responsibility.</p></div>
+          </div>
+          <h3>Instance, class and static methods</h3>
+          <pre><code>class Course:
+    platform = "Learn Python"
+
+    def __init__(self, title):
+        self.title = title
+
+    def describe(self):          # works with this instance
+        return f"{self.title} on {self.platform}"
+
+    @classmethod
+    def platform_name(cls):      # works with the class
+        return cls.platform
+
+    @staticmethod
+    def is_valid_title(title):   # helper with no object state
+        return bool(title.strip())</code></pre>
+          <p>Use an instance method for one object's data, a class method for class-level information or alternate constructors, and a static method for a related helper that needs neither.</p>
+          <div class="course-world"><b>Real-world example · A learning platform</b><p>A course contains lessons, students enroll in courses, and an enrollment records progress. Model the relationships clearly before writing classes.</p></div>
+          <div class="course-check"><b>Try it:</b> model a book and a library. Add a method to check out a book, and prevent checking out a book that is already unavailable.</div>
+        </section>
+
+        <section class="card course-chapter" id="chapter-8">
+          <p class="eyebrow">Level 4 · Project-ready · Chapter 08</p>
+          <h2>Testing, APIs and databases</h2>
+          <div class="course-topiclist"><span>Topics in this lesson</span><b>Assertions · unit tests · debugging · HTTP · REST · FastAPI · validation · SQLite · CRUD · parameterized queries</b></div>
+          <h3>Test behavior</h3>
+          <pre><code>def calculate_total(prices):
+    return sum(prices)
+
+def test_calculate_total():
+    assert calculate_total([2, 3.5]) == 5.5
+    assert calculate_total([]) == 0</code></pre>
+          <p>Test normal cases, boundaries, empty inputs and expected failures. A useful test is focused, repeatable and clear about the behavior it protects.</p>
+          <p>Tests can use Python's built-in <code>unittest</code> library or a third-party runner such as <code>pytest</code>. Start with a simple assertion and add a test whenever you fix a bug.</p>
+          <div class="course-callout"><b>Beginner-friendly test habit:</b> check one behavior at a time. Ask: What should happen with a normal value? What about an empty value? What should happen when the value is invalid?</div>
+          <h3>Store structured data in SQLite</h3>
+          <pre><code>import sqlite3
+
+connection = sqlite3.connect("study.db")
+try:
+    with connection:
+        connection.execute("""
+            CREATE TABLE IF NOT EXISTS tasks (
+                id INTEGER PRIMARY KEY,
+                title TEXT NOT NULL,
+                done INTEGER NOT NULL DEFAULT 0
+            )
+        """)
+        connection.execute(
+            "INSERT INTO tasks (title) VALUES (?)",
+            ("Study Python",)
+        )
+        rows = connection.execute(
+            "SELECT id, title, done FROM tasks"
+        ).fetchall()
+        connection.execute(
+            "UPDATE tasks SET done = ? WHERE id = ?", (1, 1)
+        )
+        connection.execute(
+            "DELETE FROM tasks WHERE id = ?", (1,)
+        )
+finally:
+    connection.close()</code></pre>
+          <div class="course-callout warn"><b>Important:</b> use parameterized SQL (<code>?</code>) for values. Do not construct SQL by inserting user input into a string.</div>
+          <p>CRUD means Create, Read, Update and Delete—the four common operations for managing records.</p>
+          <h3>Understand the API request cycle</h3>
+          <div class="course-flow" aria-label="API request cycle">
+            <div class="course-step">Client request<small>method, path, data</small></div><span class="course-arrow" aria-hidden="true">→</span>
+            <div class="course-step">Validate input</div><span class="course-arrow" aria-hidden="true">→</span>
+            <div class="course-step">Run application logic</div><span class="course-arrow" aria-hidden="true">→</span>
+            <div class="course-step">Return response<small>status, JSON</small></div>
+          </div>
+          <p><code>GET</code> reads, <code>POST</code> creates, <code>PUT</code> or <code>PATCH</code> updates, and <code>DELETE</code> removes. Validate data at the boundary and return a meaningful status code.</p>
+          <pre><code>from fastapi import FastAPI
+
+app = FastAPI()
+
+@app.get("/hello/{name}")
+def say_hello(name: str):
+    return {"message": f"Hello, {name}!"}</code></pre>
+          <p>This small route accepts a name in the URL and returns JSON. In a real application, use validated request models for structured input and handle missing records with appropriate responses.</p>
+          <div class="course-world"><b>Real-world example · A task API</b><p>A phone app sends a request to create a task. The API checks the title, stores a valid record in SQLite, and returns a response the app can display.</p></div>
+          <h3>Capstone: Study Tracker</h3>
+          <ol>
+            <li>Model a task with an id, title, topic, due date and completion state.</li>
+            <li>Store and retrieve tasks using SQLite.</li>
+            <li>Add operations to list, create, complete and delete a task.</li>
+            <li>Test expected behavior and invalid input.</li>
+            <li>Document how to run it and what you learned.</li>
+          </ol>
+          <div class="course-flow" aria-label="Study Tracker application structure">
+            <div class="course-step">Student<small>browser or app</small></div><span class="course-arrow" aria-hidden="true">→</span>
+            <div class="course-step">FastAPI<small>routes and validation</small></div><span class="course-arrow" aria-hidden="true">→</span>
+            <div class="course-step">Python logic<small>rules and services</small></div><span class="course-arrow" aria-hidden="true">→</span>
+            <div class="course-step">SQLite<small>saved tasks</small></div>
+          </div>
+          <div class="course-check"><b>Try it:</b> build just one endpoint first: list all tasks. Add one test, then add task creation as the next small step.</div>
+        </section>
+
+        <section class="card course-chapter" id="chapter-9">
+          <p class="eyebrow">Level 4 · Advanced practice · Chapter 09</p>
+          <h2>Make a Python project reliable</h2>
+          <div class="course-topiclist"><span>Topics in this lesson</span><b>Project layout · configuration · logging · type checking · performance · async basics · version control · documentation</b></div>
+          <p>A project is more than code that works once on your computer. A reliable project is organized, testable, understandable, and clear about how to run it.</p>
+          <h3>Organize files by responsibility</h3>
+          <pre><code>study_tracker/
+    app/
+        __init__.py
+        main.py          # application entry point
+        models.py        # data structures
+        storage.py       # database operations
+        services.py      # application rules
+    tests/
+        test_services.py
+    README.md
+    requirements.txt</code></pre>
+          <p>As a project grows, put related responsibilities in separate modules. Keep user-interface or HTTP code separate from business rules and storage code.</p>
+          <h3>Configuration and logs</h3>
+          <pre><code>import logging
+import os
+
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
+
+mode = os.getenv("APP_MODE", "development")
+logger.info("Starting in %s mode", mode)</code></pre>
+          <div class="course-grid">
+            <div class="course-note"><h4>Configuration</h4><p>Keep environment-specific settings outside the source code. Never publish passwords, private tokens or keys in a repository.</p></div>
+            <div class="course-note cyan"><h4>Logging</h4><p>Use logs to record useful events and errors. Avoid printing private user data or secrets into logs.</p></div>
+          </div>
+          <h3>Understand performance with Big O</h3>
+          <p>Big O describes how the work grows as the input gets larger. It helps you compare approaches before a program becomes slow.</p>
+          <div class="course-table-wrap"><table class="course-table"><thead><tr><th>Growth</th><th>Plain-language meaning</th><th>Example idea</th></tr></thead><tbody>
+            <tr><td><code>O(1)</code></td><td>About the same work for any input size</td><td>Look up a dictionary value by key</td></tr>
+            <tr><td><code>O(n)</code></td><td>Work grows with the number of items</td><td>Read each item once</td></tr>
+            <tr><td><code>O(n log n)</code></td><td>Common efficient sorting growth</td><td>Sort a list of records</td></tr>
+            <tr><td><code>O(n²)</code></td><td>Work can grow rapidly as items increase</td><td>Compare every item with every other item</td></tr>
+          </tbody></table></div>
+          <div class="course-callout"><b>Practical approach:</b> make the program correct and readable first. Measure with realistic data before optimizing; do not make code harder to understand based only on a guess.</div>
+          <h3>Use version control to track progress</h3>
+          <pre><code>git init
+git add .
+git commit -m "Add first Study Tracker feature"</code></pre>
+          <p>Version control records useful checkpoints so you can review or restore your own changes. Make small commits with descriptions of the work they contain.</p>
+          <h3>Async basics: waiting without blocking</h3>
+          <pre><code>import asyncio
+
+async def check_status():
+    print("Checking...")
+    await asyncio.sleep(1)  # represents waiting for I/O
+    return "Ready"
+
+result = asyncio.run(check_status())</code></pre>
+          <p><code>async</code> and <code>await</code> help programs manage many waiting tasks, such as network requests. They do not automatically make CPU-heavy calculations faster. Use async libraries together with async code.</p>
+          <h3>A dependable delivery checklist</h3>
+          <div class="course-flow" aria-label="Project delivery process">
+            <div class="course-step">Plan<small>small goal</small></div><span class="course-arrow" aria-hidden="true">→</span>
+            <div class="course-step">Build<small>one feature</small></div><span class="course-arrow" aria-hidden="true">→</span>
+            <div class="course-step">Test<small>normal and edge cases</small></div><span class="course-arrow" aria-hidden="true">→</span>
+            <div class="course-step">Document<small>how to run it</small></div><span class="course-arrow" aria-hidden="true">→</span>
+            <div class="course-step">Share<small>safe configuration</small></div>
+          </div>
+          <div class="course-world"><b>Real-world example · Handing a project to a teammate</b><p>A teammate should be able to create an environment, install listed packages, configure the app, run the tests and start the project by following the README.</p></div>
+          <div class="course-check"><b>Try it:</b> add a README to your Study Tracker explaining its purpose, setup steps, example use and how to run its tests.</div>
+        </section>
+
+        <section class="card course-chapter" id="practice">
+          <p class="eyebrow">Build your skills</p>
+          <h2>Projects and practice plan</h2>
+          <div class="course-table-wrap"><table class="course-table"><thead><tr><th>Step</th><th>Project</th><th>Practice focus</th></tr></thead><tbody>
+            <tr><td>1 · Beginner</td><td>Tip calculator or unit converter</td><td>Input, numbers, formatted output</td></tr>
+            <tr><td>2 · Decisions</td><td>Number guessing game</td><td>Conditions, loops and attempts</td></tr>
+            <tr><td>3 · Collections</td><td>Contact book</td><td>Search, update and remove records</td></tr>
+            <tr><td>4 · Functions</td><td>Quiz engine</td><td>Reusable logic and score tracking</td></tr>
+            <tr><td>5 · Files</td><td>Expense tracker</td><td>CSV/JSON, validation and errors</td></tr>
+            <tr><td>6 · OOP</td><td>Library or inventory manager</td><td>Classes, state and composition</td></tr>
+            <tr><td>7 · Full project</td><td>Study Tracker API + SQLite</td><td>Testing, HTTP, database and docs</td></tr>
+          </tbody></table></div>
+          <h3>Practice questions</h3>
+          <ol>
+            <li>Count vowels in a sentence, ignoring letter case.</li>
+            <li>Remove duplicates while preserving the original order.</li>
+            <li>Count word frequency and find the most common word.</li>
+            <li>Read a CSV file and calculate totals by category.</li>
+            <li>Write tests for an empty collection and an invalid value.</li>
+          </ol>
+          <h3>Four-week revision plan</h3>
+          <div class="course-grid">
+            <div class="course-note"><h4>Week 1 · Foundations</h4><p>Types, strings, conditions and loops. Build a converter and a guessing game.</p></div>
+            <div class="course-note cyan"><h4>Week 2 · Organize</h4><p>Collections, functions, modules and files. Build a saved contact book.</p></div>
+            <div class="course-note pink"><h4>Weeks 3–4 · Build</h4><p>OOP, tests, SQLite and APIs. Finish one project and write clear setup instructions.</p></div>
+            <div class="course-note"><h4>Every week</h4><p>Review your mistakes, explain one concept aloud, and improve something you have already built.</p></div>
+          </div>
+          <h3>Interview self-check</h3>
+          <ul>
+            <li>How are lists and tuples different?</li>
+            <li>What is the difference between <code>==</code> and <code>is</code>?</li>
+            <li>Why can a mutable default argument surprise you?</li>
+            <li>What does a generator do differently from a list?</li>
+            <li>When would you choose composition over inheritance?</li>
+            <li>Why use parameterized database queries?</li>
+          </ul>
+          <div class="course-callout"><b>Keep going:</b> pick a small project, define what “done” means, build one working slice, then test and improve it. A finished, understandable project is a strong next step.</div>
+        </section>
+
+        <section class="card course-chapter" id="quick-reference">
+          <p class="eyebrow">At a glance</p>
+          <h2>Quick reference and common errors</h2>
+          <div class="course-grid">
+            <div class="course-note"><h4>Useful built-ins</h4><p><code>len()</code> size · <code>range()</code> sequence of integers · <code>sum()</code> total · <code>sorted()</code> sorted copy · <code>enumerate()</code> index and item · <code>zip()</code> pair items.</p></div>
+            <div class="course-note cyan"><h4>Collection helpers</h4><p>List: <code>append()</code>, <code>pop()</code>, <code>sort()</code>. Dict: <code>get()</code>, <code>items()</code>, <code>update()</code>. Set: <code>add()</code>, <code>union()</code>, <code>intersection()</code>.</p></div>
+          </div>
+          <div class="course-table-wrap"><table class="course-table"><thead><tr><th>Error</th><th>Check first</th></tr></thead><tbody>
+            <tr><td><code>SyntaxError</code></td><td>Quotes, colons, parentheses and indentation</td></tr>
+            <tr><td><code>NameError</code></td><td>Spelling, assignment order and imports</td></tr>
+            <tr><td><code>TypeError</code></td><td>Whether an operation received the expected type</td></tr>
+            <tr><td><code>ValueError</code></td><td>Whether the value has a valid format or range</td></tr>
+            <tr><td><code>IndexError</code></td><td>Sequence length, indexes and empty input</td></tr>
+            <tr><td><code>KeyError</code></td><td>Whether the dictionary key exists</td></tr>
+            <tr><td><code>FileNotFoundError</code></td><td>Path spelling and current working directory</td></tr>
+          </tbody></table></div>
+          <h3>Plain-language glossary</h3>
+          <div class="course-grid">
+            <div class="course-note"><h4>Algorithm</h4><p>A clear sequence of steps for solving a problem.</p></div>
+            <div class="course-note cyan"><h4>Variable</h4><p>A readable name that refers to a value.</p></div>
+            <div class="course-note pink"><h4>Function</h4><p>A named, reusable set of steps that can take input and return a result.</p></div>
+            <div class="course-note"><h4>Module</h4><p>A Python file that contains code you can import and reuse.</p></div>
+            <div class="course-note cyan"><h4>API</h4><p>A defined way for two programs to request and exchange information.</p></div>
+            <div class="course-note pink"><h4>Exception</h4><p>A signal that something unexpected prevented an operation from finishing normally.</p></div>
+          </div>
+          <p>When debugging, read the traceback, find the exact line and exception type, then inspect the values and types at that point. Fix the cause instead of hiding the error.</p>
+          <a href="/#study-material" class="material-link">Back to Study Material <span aria-hidden="true">↑</span></a>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer>© {{ year }} {{ p.name }} · Built with Python &amp; FastAPI</footer>
+</body>
+</html>
